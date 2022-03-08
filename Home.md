@@ -13,7 +13,7 @@ Ce wiki est un template qui vous est proposé afin de réaliser le wiki document
 
 |   | DNS  | Web  | Services internes  | Mail  | VoIP  | Prototype   |
 |---|---|---|---|---|---|---|
-| **Analyse**  | <nom étudiant>  | <nom étudiant>  | <nom étudiant>  | <nom étudiant>  | <nom étudiant>  | <nom étudiant>  |
+| **Analyse**  | Toto (2*)  | Tutu (3*)  | <nom étudiant>  | <nom étudiant>  | <nom étudiant>  | <nom étudiant>  |
 | **Configuration**  |   |   |   |   |   |   |
 | **Documentation**  |   |   |   |   |   |   |
 | **Sécurisation**  |   |   |   |   |   |   |
