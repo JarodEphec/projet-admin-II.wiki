@@ -6,7 +6,6 @@ De plus la quantité de services demandé dans l'infrastructure étant relativem
 
 # Identification et comparaison des solutions possibles
 
-Par ex : 
 
 ## Descriptif des solutions possibles
 - A. Bind
