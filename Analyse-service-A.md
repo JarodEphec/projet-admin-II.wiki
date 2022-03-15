@@ -1,19 +1,18 @@
 # Besoins techniques
 
-Traduction du CdC en besoins techniques.  
-
-
-Par ex : Le client a besoin de sauvegarder 2000  photos chaque mois => il faut une solution de stockage avec backup, capable de sauvegarder 2000 photos * 5 Mo par mois.  Le client souhaite que sa solution soit valable au moins 4 ans => Il faut prévoir un stockage de minimum 500 Go, soit sur le cloud, soit en local.  
+Pour répondre à la problématique du client , Mr Cooper, posé dans le cdc :"L’entreprise
+souhaite ne pas dépendre de fournisseurs de services extérieurs pour la résolution de noms.", il a été décidé d'installé un service dns dans l'infrastructure informatique de l'entreprise.
+De plus la quantité de services demandé dans l'infrastructure étant relativement élevé la décision d'installé un SOA pour gérer les différents services à été prise?
 
 # Identification et comparaison des solutions possibles
 
 Par ex : 
 
 ## Descriptif des solutions possibles
-- A. Solution Google Cloud : 2To pour 100 euros / an
-- B. Solution Cloud X : x To pour xx euros/an
-- C. Disque dur 1To + système backup : x euros
-- D. NAS de 1To : x euros 
+- A. Bind
+- B. Dnsmasq
+- C. Microsoft DNS
+- D. Unbound
 
 
 ## Comparatif (non finalisé)
