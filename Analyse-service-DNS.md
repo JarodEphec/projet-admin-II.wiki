@@ -1,7 +1,8 @@
 # Besoins techniques
 
 Pour répondre à la problématique du client , Mr Cooper, posé dans le cdc :"L’entreprise
-souhaite ne pas dépendre de fournisseurs de services extérieurs pour la résolution de noms.", il a été décidé d'installé un service dns dans l'infrastructure informatique de l'entreprise.\n
+souhaite ne pas dépendre de fournisseurs de services extérieurs pour la résolution de noms.", il a été décidé d'installé un service dns dans l'infrastructure informatique de l'entreprise.  
+
 De plus la quantité de services demandé dans l'infrastructure étant relativement élevé, comptant notamment deux sites web, la décision d'installé un SOA pour gérer les différents services à été prise.
 
 # Identification et comparaison des solutions possibles
@@ -16,12 +17,12 @@ De plus la quantité de services demandé dans l'infrastructure étant relativem
 
 ## Comparatif 
 
-| Solution | Gratuit | IPV6 | Autoritaire | Récursif |
+| Solution | Gratuit | IPV6 | Autoritaire | Récursif | Secondaire | DNSSEC | TSIG 
 |---   |---	|---	|---	|---	|
-| Bind | OUI | OUI | OUI | OUI | NON |
-| DNSmasq | OUI | OUI | PARTIELLEMENT |   
-| MicrosoftDNS | NON | OUI | OUI | OUI |
-| Unbound | OUI | OUI | PARTIELLEMENT | OUI |
+| Bind | OUI | OUI | OUI | OUI | NON | OUI | OUI | OUI |
+| DNSmasq | OUI | OUI | PARTIELLEMENT | NON | OUI | NON |
+| MicrosoftDNS | NON | OUI | OUI | OUI | OUI | OUI | OUI |
+| Unbound | OUI | OUI | PARTIELLEMENT | OUI | NON | OUI | NON |
 
 
 ## Choix, descriptif précis et justification de la solution
