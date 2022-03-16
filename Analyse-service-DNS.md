@@ -17,10 +17,10 @@ De plus la quantité de services demandé dans l'infrastructure étant relativem
 
 ## Comparatif 
 
-| Solution | Gratuit | IPV6 | Autoritaire | Récursif | Secondaire | DNSSEC | TSIG 
-|---   |---	|---	|---	|---	|
-| Bind | OUI | OUI | OUI | OUI | NON | OUI | OUI | OUI |
-| DNSmasq | OUI | OUI | PARTIELLEMENT | NON | OUI | NON |
+| Solution | Gratuit | IPV6 | Autoritaire | Récursif | Secondaire | DNSSEC | TSIG |
+|---   |---	|---	|---	|---	|---   |---	|---	|
+| Bind | OUI | OUI | OUI | OUI | OUI | OUI | OUI |
+| DNSmasq | OUI | OUI | PARTIELLEMENT | NON | NON | OUI | NON |
 | MicrosoftDNS | NON | OUI | OUI | OUI | OUI | OUI | OUI |
 | Unbound | OUI | OUI | PARTIELLEMENT | OUI | NON | OUI | NON |
 
