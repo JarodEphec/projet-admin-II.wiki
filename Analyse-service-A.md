@@ -2,16 +2,16 @@
 
 Pour répondre à la problématique du client , Mr Cooper, posé dans le cdc :"L’entreprise
 souhaite ne pas dépendre de fournisseurs de services extérieurs pour la résolution de noms.", il a été décidé d'installé un service dns dans l'infrastructure informatique de l'entreprise.
-De plus la quantité de services demandé dans l'infrastructure étant relativement élevé la décision d'installé un SOA pour gérer les différents services à été prise?
+De plus la quantité de services demandé dans l'infrastructure étant relativement élevé, comptant notamment deux sites web, la décision d'installé un SOA pour gérer les différents services à été prise.
 
 # Identification et comparaison des solutions possibles
 
 
 ## Descriptif des solutions possibles
-- A. Bind
-- B. Dnsmasq
-- C. Microsoft DNS
-- D. Unbound
+- A. Bind: le DNS le plus utilisé, il est rapide, fiable et étant le plus utilisé, possède beaucoup de documentation 
+- B. Dnsmasq:
+- C. Microsoft DNS: est le DNS de Microsoft il est performant et complet mais ne tourne que sur microsoft serveur et est payant
+- D. Unbound: est le DNS n°2 après Bind, mais ne permet pas de faire SOA
 
 
 ## Comparatif (non finalisé)
