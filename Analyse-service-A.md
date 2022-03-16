@@ -8,20 +8,20 @@ De plus la quantité de services demandé dans l'infrastructure étant relativem
 
 
 ## Descriptif des solutions possibles
-- A. Bind: le DNS le plus utilisé, il est rapide, fiable et étant le plus utilisé, possède beaucoup de documentation 
-- B. Dnsmasq:
+- A. Bind: est le DNS le plus utilisé, il est rapide, fiable et étant le plus utilisé, possède beaucoup de documentation 
+- B. Dnsmasq: est  moins puissant que les autres options et possède moins de fonctionalités mais est plus simple d'utilisation et peut faire office de DHCP
 - C. Microsoft DNS: est le DNS de Microsoft il est performant et complet mais ne tourne que sur microsoft serveur et est payant
 - D. Unbound: est le DNS n°2 après Bind, mais ne permet pas de faire SOA
 
 
-## Comparatif (non finalisé)
+## Comparatif 
 
-| Solution |Prix par an  	|Taille	|  Backup 	|   Autre	|
+| Solution | Gratuit | IPV6 | Autoritaire | Récursif |
 |---   |---	|---	|---	|---	|
-| A     |   	|   	|   	|   	|
-| B  	|   	|   	|   	|   	|
-| C  	|   	|   	|   	|   	|
-| D  	|   	|   	|   	|   	|
+| Bind | OUI | OUI | OUI | OUI | NON |
+| DNSmasq | OUI | OUI | PARTIELLEMENT |   
+| MicrosoftDNS | NON | OUI | OUI | OUI |
+| Unbound | OUI | OUI | PARTIELLEMENT | OUI |
 
 
 ## Choix, descriptif précis et justification de la solution
