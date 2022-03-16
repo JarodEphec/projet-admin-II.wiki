@@ -1,17 +1,17 @@
 # Besoins techniques
 
 Pour répondre à la problématique du client , Mr Cooper, posé dans le cdc :"L’entreprise
-souhaite ne pas dépendre de fournisseurs de services extérieurs pour la résolution de noms.", il a été décidé d'installé un service dns dans l'infrastructure informatique de l'entreprise.
+souhaite ne pas dépendre de fournisseurs de services extérieurs pour la résolution de noms.", il a été décidé d'installé un service dns dans l'infrastructure informatique de l'entreprise.\n
 De plus la quantité de services demandé dans l'infrastructure étant relativement élevé, comptant notamment deux sites web, la décision d'installé un SOA pour gérer les différents services à été prise.
 
 # Identification et comparaison des solutions possibles
 
 
 ## Descriptif des solutions possibles
-- A. Bind: est le DNS le plus utilisé, il est rapide, fiable et étant le plus utilisé, possède beaucoup de documentation 
-- B. Dnsmasq: est  moins puissant que les autres options et possède moins de fonctionalités mais est plus simple d'utilisation et peut faire office de DHCP
-- C. Microsoft DNS: est le DNS de Microsoft il est performant et complet mais ne tourne que sur microsoft serveur et est payant
-- D. Unbound: est le DNS n°2 après Bind, mais ne permet pas de faire SOA
+- Bind: est le DNS le plus utilisé, il est rapide, fiable et étant le plus utilisé, possède beaucoup de documentation 
+- Dnsmasq: est  moins puissant que les autres options et possède moins de fonctionalités mais est plus simple d'utilisation et peut faire office de DHCP
+- Microsoft DNS: est le DNS de Microsoft il est performant et complet mais ne tourne que sur microsoft serveur et est payant
+- Unbound: est le DNS n°2 après Bind, mais ne permet pas de faire SOA
 
 
 ## Comparatif 
