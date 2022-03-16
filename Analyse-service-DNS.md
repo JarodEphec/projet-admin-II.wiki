@@ -24,10 +24,18 @@ De plus la quantité de services demandé dans l'infrastructure étant relativem
 | MicrosoftDNS | NON | OUI | OUI | OUI | OUI | OUI | OUI |
 | Unbound | OUI | OUI | PARTIELLEMENT | OUI | NON | OUI | NON |
 
+-Autoritaire: Le DNS traduit les noms de dommaine.
+-Récursif: Si le DNS n'est pas capable de répondre à une raquête, il est capable de questionner d'autre DNS plus haut dans la hirarchie.
+-Secondaire (slave mode): Permet au serveur de devenir un serveur secondaire.
+-DNSSEC: Permet de sécuriser l'authetification.
+-TSIG: Permet de sécuriser la connexion.
 
 ## Choix, descriptif précis et justification de la solution
 
-Suite à l'analyse, nous préconisons la solution du NAS parce que <argument 1> et <argument 2>.  Le modèle XX avec des disques durs YY paraît particulièrement adapté au client parce que <argument 3> et <argument 4>.  Le NAS possède en plus un serveur web permettant de consulter les photos depuis l'extérieur du réseau domestique du client.  (etc.) 
+Suite à l'analyse, nous avons décidé déliminer DNSmasq et Unbound dont les fonctionnalités ne sont pas aussi complète que leur rivales (notament du point de vue sécurité avec le manque du protocol TSIG) .  
+Nous avons ensuite décidé de MicrosoftDNS qui est payant.  
+Il a donc été décider de garder Bind comme solution pour le client. Bind est est un DNS très populaire, il est capable de jouer le rôle de resolveur ainsi que de SOA. Bind possède aussi tous les protocoles de sécurité nécéssaire et est capable de gérer l'IPV6.
+En conclusion Bind est un DNS complet, polivalent et gratuit: parfait pour répondre au besoins du client.
 
 
 ## Eléments de configuration
