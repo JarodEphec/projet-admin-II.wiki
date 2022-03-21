@@ -4,8 +4,8 @@ Ce wiki est un template qui vous est proposé afin de réaliser le wiki document
 
 ## Informations sur le groupe
 
-* Membres du groupe
-Raphael Marto, Nathan Sancke, Jarod Boulanger
+* Membres du groupe <br>
+**Raphael Marto, Nathan Sancke, Jarod Boulanger**
 * Lien vers le Docker Hub
 
 ## Répartition des tâches
