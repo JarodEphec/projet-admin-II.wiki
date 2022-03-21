@@ -13,10 +13,10 @@ Ce wiki est un template qui vous est proposé afin de réaliser le wiki document
 
 |   | DNS  | Web  | Services internes  | Mail  | VoIP  | Prototype   |
 |---|---|---|---|---|---|---|
-| **Analyse**  | Toto (2*)  | Tutu (3*)  | <nom étudiant>  | <nom étudiant>  | <nom étudiant>  | <nom étudiant>  |
-| **Configuration**  |   |   |   |   |   |   |
-| **Documentation**  |   |   |   |   |   |   |
-| **Sécurisation**  |   |   |   |   |   |   |
+| **Analyse**  | Nathan  | Tutu (3*)  | <nom étudiant>  | <nom étudiant>  | <nom étudiant>  | <nom étudiant>  |
+| **Configuration**  | Raphael  |   |   |   |   |   |
+| **Documentation**  | Raphael  |   |   |   |   |   |
+| **Sécurisation**  | Jarod  |   |   |   |   |   |
 
 
 ## Plan de travail
