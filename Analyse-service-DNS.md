@@ -23,13 +23,13 @@ De plus la quantité de services demandé dans l'infrastructure étant relativem
 | DNSmasq | OUI | OUI | PARTIELLEMENT | NON | NON | OUI | NON |
 | MicrosoftDNS | NON | OUI | OUI | OUI | OUI | OUI | OUI |
 | Unbound | OUI | OUI | PARTIELLEMENT | OUI | NON | OUI | NON |
-|---   |---	|---	|---	|---	|---   |---	|---	|
 
--Autoritaire: Le DNS traduit les noms de dommaine.
--Récursif: Si le DNS n'est pas capable de répondre à une raquête, il est capable de questionner d'autre DNS plus haut dans la hirarchie.
--Secondaire (slave mode): Permet au serveur de devenir un serveur secondaire.
--DNSSEC: Permet de sécuriser l'authetification.
--TSIG: Permet de sécuriser la connexion.
+
+- Autoritaire: Le DNS traduit les noms de dommaine.
+- Récursif: Si le DNS n'est pas capable de répondre à une raquête, il est capable de questionner d'autre DNS plus haut dans la hirarchie.
+- Secondaire (slave mode): Permet au serveur de devenir un serveur secondaire.
+- DNSSEC: Permet de sécuriser l'authetification.
+- TSIG: Permet de sécuriser la connexion.
 
 ## Choix, descriptif précis et justification de la solution
 
