@@ -14,10 +14,10 @@ Ce wiki est un template qui vous est proposé afin de réaliser le wiki document
 
 |   | DNS  | Web  | Services internes  | Mail  | VoIP  | Prototype   |
 |---|---|---|---|---|---|---|
-| **Analyse**  | Nathan  | Nathan  | <nom étudiant>  | <nom étudiant>  | <nom étudiant>  | <nom étudiant>  |
-| **Configuration**  | Raphael  |   |   |   |   |   |
-| **Documentation**  | Raphael  |   |   |   |   |   |
-| **Sécurisation**  | Jarod  |   |   |   |   |   |
+| **Analyse**  | Nathan  | Nathan  | Jarod  | Raphaël   | Raphaël  | Jarod    |
+| **Configuration**  | Raphael  |  Jarod  |  Jarod   | Nathan    |  Raphaël    | Nathan    |
+| **Documentation**  | Raphael  |  Jarod   |  Jarod    | Nathan      | Raphaël      |  Nathan     |
+| **Sécurisation**  | Jarod  | Jarod      |Nathan   |  Raphael  | Nathan      |  Raphael   |
 
 
 ## Plan de travail
