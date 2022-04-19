@@ -6,11 +6,11 @@
 * [[Documentation du service A]]
 * [[Sécurisation du service A]]
 
-# Service B 
-* Analyse service B
-* Etat des configurations du service B
-* Documentation du service B
-* Sécurisation du service B
+# Service Web
+* [[Analyse service web]]
+* [[Etat des configurations du service web]]
+* [[Documentation du service web]]
+* [[Sécurisation du service web]]
 
 # Prototype
 
