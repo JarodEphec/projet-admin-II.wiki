@@ -2,9 +2,9 @@
 
 # Service DNS
 * [[Analyse service DNS]]
-* [[Etat des configurations du service A]]
-* [[Documentation du service A]]
-* [[Sécurisation du service A]]
+* [[Etat des configurations du service DNS]]
+* [[Documentation du service DNS]]
+* [[Sécurisation du service DNS]]
 
 # Service Web
 * [[Analyse service web]]
