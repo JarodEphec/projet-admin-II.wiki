@@ -6,7 +6,11 @@ Cette attaque consiste a envoyer plein de fausse information au serveur DNS pour
 * **NXDOMAIN attack** : Cette attaque consiste a envoyer une énorme quantité de requête a la seconde pour créé du dénis de service, c'est a dire que le serveur DNS prend tellement de temps a répondre au fausse requête qu'il ne peut plus répondre au vrai requête assez rapidement.
 * **Phantome domain attack** Cette attaque est assez similaire a la précédente dans le sens ou le serveur DNS est aussi ralenti mais pas de la même façon. Cette fois si des serveurs fantome sont créé pour des nom de domaine qui n'existe pas vraiment, ces serveur vont être appelé pour le vrai serveur DNS pour résoudre de faux nom de domaine. Ces serveurs fantome vont alors faire exprès de répondre très lentement ou même pas dutout pour ralentir l'utilisation du serveur DNS.
 # Contre-mesures contrant les risques identifiés
-
+## DNSSEC
+* DNS Security Extensions (DNSSEC)
 # Choix des contre-mesures et justification.
 
 # Identification des risques résiduels (non-couverts par des contre-mesures)
+
+# Souce
+* https://www.cloudflare.com/fr-fr/learning/dns/dns-security/
