@@ -17,7 +17,7 @@ dnssec-validation auto;
 ```
 2. Générer la paire de clé ZSK et KSK
 
-La génération des deux clé se fait par la même commande a la différence que la clé ZSK fait 1024 bits et la clé KSK 2048.
+La génération des deux clé se fait par la même commande a la différence que la clé ZSK fait 1024 bits et la clé KSK 2048 en ajoutant `-fKSK` pour celle-ci.
 ```
 dnssec-keygen -a <ALGORITHM> -b <BITS> -n ZONE <ZONENAME>
 ```
@@ -28,8 +28,8 @@ dnssec-keygen -a <ALGORITHM> -b <BITS> -n ZONE <ZONENAME>
 
 Les deux commandes seront donc : 
 ```
-dnssec-keygen -a <RSASHA256> -b <1024> -n ZONE <m1-2.ephec-ti.be>
-dnssec-keygen -a <RSASHA256> -b <2048> -n ZONE <m1-2.ephec-ti.be>
+dnssec-keygen -a RSASHA256 -b 1024 -n ZONE m1-2.ephec-ti.be
+dnssec-keygen -a RSASHA256 -b 2048 -fKSK -n ZONE m1-2.ephec-ti.be
 ```
 
 
