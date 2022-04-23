@@ -89,3 +89,4 @@ Après l'installation le service se lancera tout seul.
 # Souce
 * https://www.cloudflare.com/fr-fr/learning/dns/dns-security/
 * https://blog.apnic.net/2019/05/23/how-to-deploying-dnssec-with-bind-and-ubuntu-server/
+* https://www.plesk.com/blog/various/using-fail2ban-to-secure-your-server/
