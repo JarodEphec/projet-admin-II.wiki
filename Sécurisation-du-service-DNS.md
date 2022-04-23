@@ -10,10 +10,28 @@ Cette attaque consiste a envoyer plein de fausse information au serveur DNS pour
 * DNS Security Extensions (DNSSEC) permet de sécuriser un DNS grace a des certificat échanger a toutes les étapes de la résolution DNS.
 ### Implémentation de DNSSEC
 1. Activer DNSSEC
-Ouvrer le fichier /etc/bind/named.conf.options et ajouter ces deux lignes : 
-`dnssec-enable yes;`
+Ouvrer le fichier `/etc/bind/named.conf.options` et ajouter ces deux lignes : 
+```
+dnssec-enable yes;
+dnssec-validation auto;
+```
+2. Générer la paire de clé ZSK et KSK
 
-`dnssec-validation auto;`
+La génération des deux clé se fait par la même commande a la différence que la clé ZSK fait 1024 bits et la clé KSK 2048.
+```
+dnssec-keygen -a <ALGORITHM> -b <BITS> -n ZONE <ZONENAME>
+```
+* Le `-a` sert a choissir l'agorithm, nous allons utiliser RSASHA256.
+* Le `-b` sert a donner le nombre de bits de la clé.
+* Notre `ZONE` est `m1-2.ephec-ti.be`.   
+
+
+Les deux commandes seront donc : 
+```
+dnssec-keygen -a <RSASHA256> -b <1024> -n ZONE <m1-2.ephec-ti.be>
+dnssec-keygen -a <RSASHA256> -b <2048> -n ZONE <m1-2.ephec-ti.be>
+```
+
 
 
 # Souce
