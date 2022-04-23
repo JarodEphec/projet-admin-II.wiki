@@ -31,8 +31,39 @@ Les deux commandes seront donc :
 dnssec-keygen -a RSASHA256 -b 1024 -n ZONE m1-2.ephec-ti.be
 dnssec-keygen -a RSASHA256 -b 2048 -fKSK -n ZONE m1-2.ephec-ti.be
 ```
+3. Signé automatiquement la zone
+
+Pour cela nous allons nous rendre dans le fichier `/etc/bind/named.conf.local` et y ajouter notre zone.
 
 
+```
+zone “m1-2.ephec-ti.be.” {
+                        type master;
+                        file “/etc/bind/db.m1-2.ephec-ti.be”;
+                        key-directory “/etc/bind/keys”;
+                        auto-dnssec maintain;
+                        inline-signing yes;
+};
+```
+
+Pour appliquer la configuration, nous allons utiliser **Remote Name Daemon Control (RNDC)** avec ces commandes :    
+
+
+
+```
+rndc reload
+rndc reconfig
+rndc loadkeys m1-2.ephec-ti.be
+```
+
+
+Et pour finir signé la zone avec cette commande : 
+
+
+
+```
+rndc signing -list irrashai.net
+```
 
 # Souce
 * https://www.cloudflare.com/fr-fr/learning/dns/dns-security/
