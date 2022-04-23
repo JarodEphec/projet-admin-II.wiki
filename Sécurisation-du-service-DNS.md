@@ -46,6 +46,8 @@ zone “m1-2.ephec-ti.be.” {
 };
 ```
 
+
+
 Pour appliquer la configuration, nous allons utiliser **Remote Name Daemon Control (RNDC)** avec ces commandes :    
 
 
@@ -65,6 +67,25 @@ Et pour finir signé la zone avec cette commande :
 rndc signing -list irrashai.net
 ```
 
+
+
+
+## Fail2ban
+
+* Pour les soucis d'intrusions nous avons décidés d'utiliser fail2ban qui va bloquer spam de demande d'acès au serveur.
+
+
+
+Voici la commande : 
+
+
+```
+sudo apt-get install fail2ban
+```
+
+
+
+Après l'installation le service se lancera tout seul.
 # Souce
 * https://www.cloudflare.com/fr-fr/learning/dns/dns-security/
 * https://blog.apnic.net/2019/05/23/how-to-deploying-dnssec-with-bind-and-ubuntu-server/
