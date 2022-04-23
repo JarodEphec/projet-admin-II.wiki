@@ -9,8 +9,13 @@ Cette attaque consiste a envoyer plein de fausse information au serveur DNS pour
 ## DNSSEC
 * DNS Security Extensions (DNSSEC) permet de sécuriser un DNS grace a des certificat échanger a toutes les étapes de la résolution DNS.
 ### Implémentation de DNSSEC
+1. Activer DNSSEC
+Ouvrer le fichier /etc/bind/named.conf.options et ajouter ces deux lignes : 
+`dnssec-enable yes;`
 
+`dnssec-validation auto;`
 
 
 # Souce
 * https://www.cloudflare.com/fr-fr/learning/dns/dns-security/
+* https://blog.apnic.net/2019/05/23/how-to-deploying-dnssec-with-bind-and-ubuntu-server/
