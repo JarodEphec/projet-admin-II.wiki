@@ -68,8 +68,20 @@ rndc signing -list m1-2.ephec-ti.be
 ```
 
 
+4. Signé manuellement la zone (parce que ça a pas marché automatiquement)
 
+Editez le fichier de zone `/etc/bind/zones/db.m1-2.ephec-ti.be` et ajoutez-y la clé KSK et ZSK comme ci dessous.
 
+```
+$INCLUDE “/etc/bind/keys/Km1-2.ephec-ti.be.+008+25867.key” #myksk
+$INCLUDE “/etc/bind/keys/Km1-2.ephec-ti.be.+008+40618.key” #myzsk
+```
+
+Il reste maintenant a signé la zone en y mettant les deux clé et le fichier `db.m1-2.ephec-ti.be` en argument.
+
+```
+dnssec-signzone -o m1-2.ephec-ti.be -N INCREMENT -t -k /etc/bind/keys/Km1-2.ephec-ti.be.+008+25867.key db.m1-2.ephec-ti.be /etc/bind/keys/Km1-2.ephec-ti.be.+008+40618.key
+```
 ## Fail2ban
 
 * Pour les soucis d'intrusions nous avons décidés d'utiliser fail2ban qui va bloquer spam de demande d'acès au serveur.
