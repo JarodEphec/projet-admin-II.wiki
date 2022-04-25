@@ -92,6 +92,8 @@ zone "m1-2.ephec-ti.be." {
 
 };
 ```
+
+Relancez le service et all done.
 ## Fail2ban
 
 * Pour les soucis d'intrusions nous avons décidés d'utiliser fail2ban qui va bloquer spam de demande d'acès au serveur.
