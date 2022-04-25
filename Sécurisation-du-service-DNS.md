@@ -64,7 +64,7 @@ Et pour finir signé la zone avec cette commande :
 
 
 ```
-rndc signing -list irrashai.net
+rndc signing -list m1-2.ephec-ti.be
 ```
 
 
