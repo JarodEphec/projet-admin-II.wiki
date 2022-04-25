@@ -82,6 +82,16 @@ Il reste maintenant a signé la zone en y mettant les deux clé et le fichier `d
 ```
 dnssec-signzone -o m1-2.ephec-ti.be -N INCREMENT -t -k /etc/bind/keys/Km1-2.ephec-ti.be.+008+25867.key db.m1-2.ephec-ti.be /etc/bind/keys/Km1-2.ephec-ti.be.+008+40618.key
 ```
+
+Pour finir nous allons modifié `/etc/bind/named.conf.local` pour y modifier le fichier de zone par `db.m1-2.ephec-ti.be.signed`, la zone devrait donc ressembler a celui-ci :
+
+```
+zone "m1-2.ephec-ti.be." {
+                        type master;
+                        file  "/etc/bind/zones/db.m1-2.ephec-ti.be.signed";
+
+};
+```
 ## Fail2ban
 
 * Pour les soucis d'intrusions nous avons décidés d'utiliser fail2ban qui va bloquer spam de demande d'acès au serveur.
