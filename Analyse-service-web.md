@@ -33,7 +33,12 @@ Suite à l'analyse, nous avons décidé de choisir Apache comme solution pour le
 
 
 ## Eléments de configuration
+Étapes suivantes à suivre :
 
-[Pour installer la solution...](https://doc.ubuntu-fr.org/apache2) 
+- Déployer un Dockerfile avec Apache.
+- Faire les fichiers de config.
+- Configurer la DB
+- Faire comuniqué la DB avec le service web
+- [Pour installer la solution...](https://doc.ubuntu-fr.org/apache2) 
 
 
