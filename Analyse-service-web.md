@@ -2,11 +2,11 @@
 
 Le client, Mr Cooper, souhaite héberger trois sites différents dans son infrastructure.
 
-##Deux sites public:
+## Deux sites public:
 - un site vitrine pour les clients de l'entreprise qui serra statique (en HTML/CSS)
 - un site "B2B" pour les revendeurs de produits de l'entreprise (en PHP/MySQL)
 
-##Un site privé:
+## Un site privé:
 Destiné à l'utilisation des services internes pour les employés de l'entreprise (en PHP/MySQL)
 
 # Identification et comparaison des solutions possibles
