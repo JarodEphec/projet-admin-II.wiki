@@ -42,10 +42,9 @@ En conclusion Bind est un DNS complet, polyvalent et gratuit: parfait pour répo
 ## Eléments de configuration
 Étapes suivantes à suivre :
 
-- Configurer les options dans config/named.conf.options
-- Configurer les RR dans config/db.2TM1-2.ephec-ti.be
+-,Créer un container Docker pour le service DNS sur base du Dockerfile
+- Faire les fichiers de config
 - Ajouter la zone 2TM1-2.ephec-ti.be dans config/named.conf.local
-- Créer un container Docker pour le service DNS sur base du Dockerfile
 - Lancer le Container Docker en spécifiant les ports tcp et udp
 - [Pour installer la solution...](https://doc.ubuntu-fr.org/bind9) 
 
