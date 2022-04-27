@@ -12,6 +12,12 @@
 * [[Documentation du service web]]
 * [[Sécurisation du service web]]
 
+# Service Web
+* [[Analyse service mail]]
+* [[Etat des configurations du service mail]]
+* [[Documentation du service mail]]
+* [[Sécurisation du service mail]]
+
 # Prototype
 
 * [[Analyse et schéma]]
