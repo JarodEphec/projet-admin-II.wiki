@@ -13,6 +13,7 @@
 * [[Sécurisation du service web]]
 
 # Services internes
+* [Analyse du service Services internes](https://github.com/JarodEphec/projet-admin-II/wiki/Analyse-du-service-Services-internes)
 
 
 # Service Mail
