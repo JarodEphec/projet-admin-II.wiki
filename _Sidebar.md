@@ -12,7 +12,7 @@
 * [[Documentation du service web]]
 * [[Sécurisation du service web]]
 
-# Service Web
+# Service Mail
 * [[Analyse service mail]]
 * [[Etat des configurations du service mail]]
 * [[Documentation du service mail]]
