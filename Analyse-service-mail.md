@@ -29,14 +29,14 @@ POP et IMAP sont 2 protocoles permettant de récupérer les mails, IMAP est en s
 | **Exim**  |  <p align="center">Unix<br>Linux<br>Windows(via Cygwin)<br>MacOS</p>  |  <p align="center">SMTP <br> SSL<br>Database</p>  |  <p align="center">Antispam</p>  |  <p align="center">Configuration Ultra complète<br>Documentation<br>Bon log<br>Compatible SendMail</p> |  <p align="center">Complexe<br>Impact sur le serveur</p>  |
 # Choix, descriptif précis et justification de la solution
 ## Postfix & Dovecot
-Nous avons choisit Postfix pour l'envoie de mail et Dovecot pour la récupération. Dovecot est le meilleur service sur le marché d'autre alternative existe mais Dovecot est la meilleur pour l'instant, Dovecot est également compatible avec Postfix. En ce qui concerne Postfix nous avons choisi Postfix plutôt que Exim car il a une meilleur sécurité , Postfix est plus rapide au niveau performance, Postfix a une architecture modulaire , Postfix a une configuration facile. Avec tout ces points nous pouvons conclure que Postfix est plus intéressant.
+Nous avons choisi Postfix pour l'envoi de mail et Dovecot pour la récupération. Dovecot est le meilleur service sur le marché d'autre alternative existe mais Dovecot est le meilleur pour l'instant, Dovecot est également compatible avec Postfix. En ce qui concerne Postfix nous avons choisi Postfix plutôt qu'Exim car il a une meilleure sécurité , Postfix est plus rapide au niveau performance, Postfix a une architecture modulaire , Postfix a une configuration facile. Avec tous ces points nous pouvons conclure que Postfix est plus intéressant.
 # Eléments de configuration
 - [x] Configurer Postfix
 - [x] Configurer Dovecot
 - [ ] Mettre a jour DNS
 - [ ] Mettre la DB en place
 - [ ] Donner des adresse mail au employer
-- [ ] Vérification de l'accessibilité de boit mail
+- [ ] Vérification de l'accessibilité de la boîte mail
 - [ ] Vérification de la possibilité d'envoyer des mails vers l'extérieur
 
 # Source 
