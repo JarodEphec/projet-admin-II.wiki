@@ -19,19 +19,14 @@ Pour rester cohérant avec le serveur DNS déjà présent dans le réseau, nous 
 
 ## Schéma du réseau WoodyToys
 
-<Lien permettant l'affichage du schéma global>
-
-Présenter et justifier l'agencement des éléments de ce service spécifique dans le schéma réseau global de l'infrastructure telle qu'elle pourrait être déployée dans l'entreprise.  
+Conformément au schéma [WoodyToys](https://github.com/JarodEphec/projet-admin-II/wiki/Sch%C3%A9ma-WoodyToys) le serveur SOA interne sera présent dans la trusted zone.
 
 
 ## Liste des tâches
 
-Présentation des tâches à effectuer pour configurer le service.  Le responsable de la configuration coche les cases réalisées au fur et à mesure de l'avancement.  
+* Créé l'image docker bind pour le SOA
+* Configurer le serveur pour qu'il soit en état de fonctionnement (c'est a dire qu'il puisse résoudre des requête DNS)
+* Limiter les requêtes aux clients internes
+* Ajouter tout les services local dans le fichier de configuration
 
-Ex : 
 
-- [] Installer le serveur, 
-- [] Limiter les requêtes aux clients internes
-- [] Ecrire le fichier de zone
-- [] Connecter la base de données au serveur web
-- [] ... 
