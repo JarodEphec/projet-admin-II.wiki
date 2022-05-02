@@ -67,8 +67,29 @@ CREATE TABLE `aliases` (
 );
 ```
 
+## Insérer des données ##
 
+Insérer les premières données dans votre db grâce à:
+```MySQL
+INSERT INTO domains (domain_name) 
+VALUES ('m1-2.ephec-ti.be');
 
+INSERT INTO users (domain_id, password , email) 
+VALUES ('1', 'CenClair', 'user1@m1-2.ephec-ti.be');
+
+INSERT INTO users (domain_id, password , email) 
+VALUES ('1', 'pasHash', 'user2@m1-2.ephec-ti.be');
+
+```
+
+Vérifier que tous c'est bien passé avec:
+```MySQL
+SELECT * FROM domains;
+```
+et
+```MySQL
+SELECT * FROM users;
+```
 
 # Créer le service postfix #
 
