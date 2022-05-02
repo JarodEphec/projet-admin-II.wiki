@@ -235,6 +235,39 @@ unverified_recipient_reject_code = 550
 unverified_sender_reject_code = 550
 ```
 
+Créez maintenant les fichier permettant à postfix de se connecter à la db:
+### mysql-virtual-mailbox-domains.cf ###
+```
+cuser = admin
+password = validerSVP
+hosts = 127.0.0.1
+dbname = woodyToys
+query = SELECT 1 FROM domains WHERE name='%s'
+```
+### mysql-virtual-mailbox-maps.cf ###
+```
+user = admin
+password = validerSVP
+hosts = 127.0.0.1
+dbname = woodyToys
+query = SELECT 1 FROM users WHERE email='%s'
+```
+### mysql-virtual-alias-maps.cf ###
+```
+user = admin
+password = validerSVP
+hosts = 127.0.0.1
+dbname = woodyToys
+query = SELECT destination FROM aliases WHERE source='%s'
+```
+### mysql-virtual-email2email.cf ###
+```
+user = admin
+password = validerSVP
+hosts = 127.0.0.1
+dbname = woodyToys
+query = SELECT email FROM users WHERE email='%s'
+```
 # Créer le service dovecot #
 
 ## 1. Installer dovecot ## 
