@@ -240,15 +240,15 @@ Créez maintenant les fichier permettant à postfix de se connecter à la db:
 ```
 cuser = admin
 password = validerSVP
-hosts = 127.0.0.1
+hosts = 172.17.0.3
 dbname = woodyToys
-query = SELECT 1 FROM domains WHERE name='%s'
+query = SELECT 1 FROM domains WHERE domain_name='%s'
 ```
 ### mysql-virtual-mailbox-maps.cf ###
 ```
 user = admin
 password = validerSVP
-hosts = 127.0.0.1
+hosts = 172.17.0.3
 dbname = woodyToys
 query = SELECT 1 FROM users WHERE email='%s'
 ```
@@ -256,7 +256,7 @@ query = SELECT 1 FROM users WHERE email='%s'
 ```
 user = admin
 password = validerSVP
-hosts = 127.0.0.1
+hosts = 172.17.0.3
 dbname = woodyToys
 query = SELECT destination FROM aliases WHERE source='%s'
 ```
@@ -264,9 +264,47 @@ query = SELECT destination FROM aliases WHERE source='%s'
 ```
 user = admin
 password = validerSVP
-hosts = 127.0.0.1
+hosts = 172.17.0.3
 dbname = woodyToys
 query = SELECT email FROM users WHERE email='%s'
+```
+
+Enfin modifier le fichier "master.cf" pour que le début de ce dernier ressemble à celà:
+```
+#
+# Postfix master process configuration file.  For details on the format
+# of the file, see the master(5) manual page (command: "man 5 master" or
+# on-line: http://www.postfix.org/master.5.html).
+#
+# Do not forget to execute "postfix reload" after editing this file.
+#
+# ==========================================================================
+# service type  private unpriv  chroot  wakeup  maxproc command + args
+#               (yes)   (yes)   (yes)    (never) (100)
+# ==========================================================================
+smtp      inet  n       -       n       -       -       smtpd
+#smtp      inet  n       -       -       -       1       postscreen
+#smtpd     pass  -       -       -       -       -       smtpd
+#dnsblog   unix  -       -       -       -       0       dnsblog
+#tlsproxy  unix  -       -       -       -       0       tlsproxy
+submission inet n       -       y      -       -       smtpd
+  -o syslog_name=postfix/submission
+  -o smtpd_tls_security_level=encrypt
+  -o smtpd_sasl_auth_enable=yes
+  -o smtpd_sasl_type=dovecot
+  -o smtpd_sasl_path=private/auth
+  -o smtpd_reject_unlisted_recipient=no
+  -o smtpd_client_restrictions=permit_sasl_authenticated,reject
+  -o milter_macro_daemon_name=ORIGINATING
+smtps     inet  n       -       -       -       -       smtpd
+  -o syslog_name=postfix/smtps
+  -o smtpd_tls_wrappermode=yes
+  -o smtpd_sasl_auth_enable=yes
+  -o smtpd_sasl_type=dovecot
+  -o smtpd_sasl_path=private/auth
+  -o smtpd_client_restrictions=permit_sasl_authenticated,reject
+  -o milter_macro_daemon_name=ORIGINATING
+  ...
 ```
 # Créer le service dovecot #
 
