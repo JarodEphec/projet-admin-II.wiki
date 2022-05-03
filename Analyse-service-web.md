@@ -1,13 +1,9 @@
 # Besoins techniques
 
-Le client, Mr Cooper, souhaite héberger trois sites différents dans son infrastructure.
-
-## Deux sites public:
+Le client, Mr Cooper, souhaite héberger trois sites différents dans son infrastructure dont deux sites destinés au public:
 - un site vitrine pour les clients de l'entreprise qui serra statique (en HTML/CSS)
 - un site "B2B" pour les revendeurs de produits de l'entreprise (en PHP/MySQL)
 
-## Un site privé:
-Destiné à l'utilisation des services internes pour les employés de l'entreprise (en PHP/MySQL)
 
 # Identification et comparaison des solutions possibles
 
@@ -20,10 +16,11 @@ Destiné à l'utilisation des services internes pour les employés de l'entrepri
 
 ## Comparatif 
 
-| Solution | Gratuit | Facilité de configuration | Asynchrone | Fonctionnalisées riche | Utilisation de ressources | Documentation
+| Solution | Prix | Facilité de configuration | Asynchrone | Fonctionnalisées riche | Utilisation de ressources | Documentation
 |---   |---	|---	|---	|---	|---   |---	|
-| Apache| Oui | Oui+ | Non| Oui| Élevé | Très élevé
+| Apache| Gratuit et openSource|  | Non| Oui| Élevé | Très élevé
 | NGINX| Oui| Oui| Oui| Moins que apache | Basse | Élevé
+| Microsoft IIS | non |
 
 
 
