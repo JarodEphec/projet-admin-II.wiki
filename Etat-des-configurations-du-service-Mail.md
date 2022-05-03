@@ -317,3 +317,20 @@ Aller dans le container mail grâce à:
 Installer maintenant docker grâce à:
 
 `apt install dovecot-core dovecot-imapd dovecot-pop3d dovecot-lmtpd dovecot-mysql`
+
+## 2. configurer dovecot ##
+
+Dans le fichoer "dovecot.conf" après
+```
+# Enable installed protocols
+!include_try /usr/share/dovecot/protocols.d/*.protocol
+```
+rajoutez:
+```
+protocols = imap pop3 lmtp
+postmaster_address = postmaster at example.com
+```
+Dans `/etc/dovecot/conf.d/10-mail.conf` trouver la variable "mail_location" et remplacez la ligne par:
+```
+mail_location = maildir:/var/mail/vhosts/%d/%n/
+```
