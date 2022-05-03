@@ -11,22 +11,22 @@ Le client, Mr Cooper, souhaite héberger trois sites différents dans son infras
 ## Descriptif des solutions possibles
 - Apache: est le choix par défaut: il gratuit, simple et puissant, c'est un outil très apprécier. 
 - NGINX: est le concurrent direct de Apache il possède certes moins de fonctionnalités que Apache mais son architecture asynchrone performante  contrebalance.
-- Microsoft IIS: est la solution payante de Microsoft, elle à donc été rapidement écarté car payante et ne tourne pas sur les serveurs linux de l'entreprise.
+- Microsoft IIS: est la solution payante de Microsoft.
 
 
 ## Comparatif 
 
-| Solution | Prix | Facilité de configuration | Asynchrone | Fonctionnalisées riche | Utilisation de ressources | Documentation
+| Solution | Bisness modèle| Facilité de configuration | Asynchrone | Fonctionnalisées | Utilisation de ressources | Documentation
 |---   |---	|---	|---	|---	|---   |---	|
-| Apache| Gratuit et openSource|  | Non| Oui| Élevé | Très élevé
-| NGINX| Oui| Oui| Oui| Moins que apache | Basse | Élevé
-| Microsoft IIS | non |
+| Apache| Gratuit et open source| très facile | Non| riche et variés| Élevé | Très élevé
+| NGINX| Gratuit et open ource| facile pour le service de base mais, ça se complique lorsqu'on décide d'installer des modules.| limité pour le logiciel de base mais beaucoup de modules sont disponibles pour augmenter ces dernières| Moins que apache | Basse | Élevé
+| Microsoft IIS | Payant et propriétaire | Plus compliqué que les autres du fait que c'est un logiciel propriétaire | Non | l'essentiel y est mais il manque d'options notamment au niveau sécurité | Très élevé | Modérer
 
 
 
 ## Choix, descriptif précis et justification de la solution
 
-Suite à l'analyse, nous avons décidé de choisir Apache comme solution pour le client car ce dernier possède une documentation plus riche et fourni que NGINX et est plus versatile que ce dernier.
+Suite à l'analyse, nous avons décidé d'éliminer Miscrosoft IIS comme solution pour le client car ce dernier est payant et ne possède pas d'arguments pour justifier l'investissement.
 
 
 ## Eléments de configuration
