@@ -1,1 +1,2 @@
-![schéma_woodytoys](https://user-images.githubusercontent.com/62069633/165530269-88e811fb-b3d6-4788-aa65-8d47f46f8371.png)
+
+![image](https://user-images.githubusercontent.com/62069633/166491884-e2c6fc1a-84fe-4268-8422-07b00c0ae5ed.png)
