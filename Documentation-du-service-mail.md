@@ -71,5 +71,100 @@ La suite dépend de se que vous voulez faire.
 ## Ajout d'un utilisateur ##
 ```MySQL
 INSERT INTO users (domain_id, password , email) 
-VALUES ('ID_DU_DOMAINE', 'MOT_DE_PASS', 'NOM_DE_L'UTILISATEUR@NOM_DU_DOMAIN');
+VALUES ('ID_DU_DOMAINE', 'MOT_DE_PASS', "NOM_DE_L'UTILISATEUR@NOM_DU_DOMAIN");
 ```
+## Suppression d'un utilisateur ##
+```MySQLQ
+DELETE FROM 'users'
+WHERE email=NOM_DE_L'UTILISATEUR@NOM_DU_DOMAIN
+```
+## Ajout d'un domaine ##
+```MySQL
+INSERT INTO domains (domain_name) 
+VALUES ("NOM_DU_DOMAIN");
+```
+## Suppression d'un domaine ##
+```MySQLQ
+DELETE FROM 'domains'
+WHERE domain_name=NOM_DU_DOMAIN
+```
+## Ajout d'un forwarding(?) ##
+```MySQL
+INSERT INTO aliases (domain_id, source, destination) 
+VALUES ("ID_DU_DOMAINE","ADRESSE_DEVANT_ETRE_REDIRIGIE","ADRESSE_DE_DESTINATION");
+```
+## Suppression d'un forwarding(?) ##
+```MySQLQ
+DELETE FROM aliases 
+WHERE source=ADRESSE_DEVANT_ETRE_REDIRIGIE AND destination=ADRESSE_DE_DESTINATION
+```
+# Mise à jour des services #
+## 1. Mise à jour postfix et dovecot ##
+
+Accéder au docker grâce à:
+`docker exec -it mail bash`
+Mettez à jour le container avec:
+`apt update`
+Mettez à jour Postfix avec:
+`apt update postfix postfix-mysql`
+Mettez à jour Dovecot avec:
+`apt update dovecot-core dovecot-imapd dovecot-pop3d dovecot-lmtpd dovecot-mysql´
+Sortez du container avec:
+`exit`
+Enfin relancer le container:
+`docker restart mail`
+
+## 2. Mise à jour de mariaDB ##
+
+Accéder au docker grâce à:
+`docker exec -it dbWoodyToys bash`
+Mettez à jour le container avec:
+`apt update`
+Mettez à jour mariaDB avec:
+`apt update mariadb-server`
+Sortez du container avec:
+`exit`
+Enfin relancer le container:
+`docker restart dbWoodyToys`
+
+# Troubleshooting (bonne chance) #
+
+Voici quelques actions possible pour vous aider dans votre troubleshooting
+
+## Vérifier que le container tourne bien ##
+Accéder au serveur et entrer la commende:
+`docker ps`
+
+## Vérifier que vos service tourne bien ##
+Entrer dans le container contenant le service avec:
+`docker exec -it NOM_DU_CONTAINER bash`
+Et vérifier le statut du service avec:
+`service NOM_DU_SERVICE status`
+
+## Vérifier les logs ##
+Entrer dans le container contenant le service avec:
+`docker exec -it NOM_DU_CONTAINER bash`
+Aller ensuite dans le dossier `/var/log` pour consulter les logs.
+
+## Vérifier que les ports soit bien ouverts ##
+Entrer dans le container contenant le service avec:
+`docker exec -it NOM_DU_CONTAINER bash`
+Et vérifier que le port utilisé soit bien ouvert (25 pour les mails et 3306 pour la db) avec:
+netstat -ant | grep NUM_DE_PORT
+
+# Erreurs fréquentes #
+
+## Un utilisateur n'a pas ou mal été rentrer dans la DB ##
+
+Entrer dans le docker de mariaDB avec:
+`docker exec -it dbWoodyToys mysql -u root -p`
+Accéder ensuite à la db woodyToys:
+`USE DATABASE woodytoys;`
+Puis vérifier que l'utilisateur se trouve bien dans la db grâce à:
+```MySQL
+SELECT * FROM users WHERE email=EMAIL_A_RECHERCHER
+```
+
+## Un fichier de configuration à été mal copier/remplacer ##
+Il est possible de rapidement comparer deux fichiers grâce à la commande:
+`diff FICHIER1 FICHIER`
