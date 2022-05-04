@@ -74,7 +74,7 @@ INSERT INTO users (domain_id, password , email)
 VALUES ('ID_DU_DOMAINE', 'MOT_DE_PASS', "NOM_DE_L'UTILISATEUR@NOM_DU_DOMAIN");
 ```
 ## Suppression d'un utilisateur ##
-```MySQLQ
+```MySQL
 DELETE FROM 'users'
 WHERE email=NOM_DE_L'UTILISATEUR@NOM_DU_DOMAIN
 ```
@@ -84,7 +84,7 @@ INSERT INTO domains (domain_name)
 VALUES ("NOM_DU_DOMAIN");
 ```
 ## Suppression d'un domaine ##
-```MySQLQ
+```MySQL
 DELETE FROM 'domains'
 WHERE domain_name=NOM_DU_DOMAIN
 ```
@@ -94,7 +94,7 @@ INSERT INTO aliases (domain_id, source, destination)
 VALUES ("ID_DU_DOMAINE","ADRESSE_DEVANT_ETRE_REDIRIGIE","ADRESSE_DE_DESTINATION");
 ```
 ## Suppression d'un forwarding(?) ##
-```MySQLQ
+```MySQL
 DELETE FROM aliases 
 WHERE source=ADRESSE_DEVANT_ETRE_REDIRIGIE AND destination=ADRESSE_DE_DESTINATION
 ```
