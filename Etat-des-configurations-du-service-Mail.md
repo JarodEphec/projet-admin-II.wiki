@@ -328,12 +328,70 @@ Dans le fichoer "dovecot.conf" après
 rajoutez:
 ```
 protocols = imap pop3 lmtp
-postmaster_address = postmaster at example.com
+postmaster_address = postmaster at m1-2.ephec-ti.be
 ```
 Dans `/etc/dovecot/conf.d/10-mail.conf` trouver la variable "mail_location" et remplacez la ligne par:
 ```
 mail_location = maildir:/var/mail/vhosts/%d/%n/
 ```
+Créons maintenant le répertoire ou se trouveront les mails stocké grâce à:
+```
+sudo mkdir -p /var/mail/vhosts/m1-2.ephec-ti.be
+```
+Maintenant nous allons donné les droits du répertoire mail à vmail que nous mettrons dans le groupe du même nom:
+```
+ groupadd -g 5000 vmail
+ useradd -g vmail -u 5000 vmail -d /var/mail
+ chown -R vmail:vmail /var/mail
+```
+Dans le fichier `/etc/dovecot/conf.d/10-auth.conf` décommenter et changer les lignes suivantes:
+```
+disable_plaintext_auth = yes
+auth_mechanisms = plain login
+!include auth-system.conf.ext
+!include auth-sql.conf.ext
+```
+Remplcer le fichier `/etc/dovecot/conf.d/auth-sql.conf.ext` par:
+```
+# Authentication for SQL users. Included from 10-auth.conf.
+#
+# <doc/wiki/AuthDatabase.SQL.txt>
+
+passdb {
+  driver = sql
+
+  # Path for SQL configuration file, see example-config/dovecot-sql.conf.ext
+  args = /etc/dovecot/dovecot-sql.conf.ext
+}
+
+# "prefetch" user database means that the passdb already provided the
+# needed information and there's no need to do a separate userdb lookup.
+# <doc/wiki/UserDatabase.Prefetch.txt>
+#userdb {
+#  driver = prefetch
+#}
+
+#userdb {
+#  driver = sql
+#  args = /etc/dovecot/dovecot-sql.conf.ext
+#}
+
+# If you don't have any user-specific settings, you can avoid the user_query
+# by using userdb static instead of userdb sql, for example:
+# <doc/wiki/UserDatabase.Static.txt>
+userdb {
+  driver = static
+  args = uid=vmail gid=vmail home=/var/vmail/vhosts/%d/%n
+}
+```
+Pour renseigner dovecot sur la DB, dans le fichier `/etc/dovecot/dovecot-sql.conf.ext` décommenter et changer les variables suivantes:
+```
+driver = mysql
+connect = host=172.17.0.3 dbname=woodyToys user=admin password=validerSVP
+default_pass_scheme = SHA512-CRYPT
+password_query = SELECT email as user, password FROM users WHERE email='%u';
+```
+Maintenant remplacer le fichier `/etc/dovecot/conf.d/10-master.conf` par:
 ```
 #default_process_limit = 100
 #default_client_limit = 1000
@@ -390,7 +448,7 @@ service submission-login {
 
 service lmtp {
   unix_listener /var/spool/postfix/private/dovecot-lmtp {
-    mode = 0666
+    mode = 0600
     user = postfix
     group = postfix
   }
@@ -437,15 +495,15 @@ service auth {
   # something else than 0666 and Dovecot lets the kernel enforce the
   # permissions (e.g. 0777 allows everyone full permissions).
   unix_listener auth-userdb {
-    mode = 0666
-    user = postfix
-    group = postfix
+    mode = 0600
+    user = vmail
   }
 
   # Postfix smtp-auth
   unix_listener /var/spool/postfix/private/auth {
-    mode = 0666
-    user = vmail
+    mode = 0660
+    user = postfix
+    group = postfix
   }
 
   # Auth process is run as this user.
