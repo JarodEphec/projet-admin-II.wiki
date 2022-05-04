@@ -18,8 +18,8 @@ Le client, Mr Cooper, souhaite héberger trois sites différents dans son infras
 
 | Solution | Bisness modèle| Facilité de configuration | Asynchrone | Fonctionnalisées | Utilisation de ressources | Documentation
 |---   |---	|---	|---	|---	|---   |---	|
-| Apache| Gratuit et open source| très facile | Non| riche et variés| Élevé | Très élevé
-| NGINX| Gratuit et open ource| facile pour le service de base mais, ça se complique lorsqu'on décide d'installer des modules.| limité pour le logiciel de base mais beaucoup de modules sont disponibles pour augmenter ces dernières| Moins que apache | Basse | Élevé
+| Apache| Gratuit et open source| très facile | Non| Riche et variés| Élevé | Très élevé
+| NGINX| Gratuit et open ource| facile pour le service de base mais, ça se complique lorsqu'on décide d'installer des modules.| Oui| Limité pour le logiciel de base mais beaucoup de modules sont disponibles pour augmenter ces dernières | Basse | Élevé
 | Microsoft IIS | Payant et propriétaire | Plus compliqué que les autres du fait que c'est un logiciel propriétaire | Non | l'essentiel y est mais il manque d'options notamment au niveau sécurité | Très élevé | Modérer
 
 
