@@ -1,5 +1,6 @@
 # Arborescence des différents services #
 ## Postfix ##
+est responsable de l'envoies des mails grâce à SMTP.
 ```
 |-- dynamicmaps.cf
 |-- dynamicmaps.cf.d
@@ -21,6 +22,7 @@
 `-- sasl
 ```
 ## Dovecot ##
+est responsable de la réception des mails grâce à Imap et Pop3.
 ```
 |-- conf.d
 |   |-- 10-auth.conf
@@ -53,4 +55,21 @@
 `-- private
     |-- dovecot.key -> /etc/ssl/private/ssl-cert-snakeoil.key
     `-- dovecot.pem -> /etc/ssl/certs/ssl-cert-snakeoil.pem
+```
+## MariaDB ##
+Les tables utilisé par les services mail se trouve dans la DB nommé woodyToys et sont:
+- "domains"
+- "users"
+- "aliases"
+
+# Ajout de données dans la base de données #
+Tout d'abord entrer `docker exec -it dbWoodyToys mysql -u root -p`
+Ensuite entrer le mdp: woody
+Enfin entrer la commande `USE woodyToys;` pour accéder à la DB woodyToys.
+La suite dépend de se que vous voulez faire.
+
+## Ajout d'un utilisateur ##
+```MySQL
+INSERT INTO users (domain_id, password , email) 
+VALUES ('ID_DU_DOMAINE', 'MOT_DE_PASS', 'NOM_DE_L'UTILISATEUR@NOM_DU_DOMAIN');
 ```
