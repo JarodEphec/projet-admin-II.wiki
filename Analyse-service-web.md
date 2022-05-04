@@ -1,8 +1,8 @@
 # Besoins techniques
 
 Le client, Mr Cooper, souhaite héberger trois sites différents dans son infrastructure dont deux sites destinés au public:
-- un site vitrine pour les clients de l'entreprise qui serra statique (en HTML/CSS)
-- un site "B2B" pour les revendeurs de produits de l'entreprise (en PHP/MySQL)
+- un site vitrine pour les clients de l'entreprise qui serra statique (en HTML/CSS): www.woodyToys.be
+- un site "B2B" pour les revendeurs de produits de l'entreprise (en PHP/MySQL): www.b2b.woodyToys.be
 
 
 # Identification et comparaison des solutions possibles
@@ -27,7 +27,8 @@ Le client, Mr Cooper, souhaite héberger trois sites différents dans son infras
 ## Choix, descriptif précis et justification de la solution
 
 Suite à l'analyse, nous avons décidé d'éliminer Miscrosoft IIS comme solution pour le client car ce dernier est payant et ne possède pas d'arguments pour justifier l'investissement.
-
+Le choix entre NGINX et Apache fut plus compliqué car bien que NGINX soit techniquement plus performant, il faudra lui rajouter des modules pour rivalisé avec les nombreuses fonctionnalité dont dispose Apache.
+La décision finale fut de choisir Apache car la taille ainsi que la visibilité modérer de l'entreprise ne nécessite la puissance qu'NGINX et ainsi nous faciliterons l'installation et la configuration du service web (pas de modules) tout en gardant un vaste choix de fonctionnalité grâce à Apache.
 
 ## Eléments de configuration
 Étapes suivantes à suivre :
