@@ -108,7 +108,7 @@ Mettez à jour le container avec:
 Mettez à jour Postfix avec:  
 `apt update postfix postfix-mysql`  
 Mettez à jour Dovecot avec:  
-`apt update dovecot-core dovecot-imapd dovecot-pop3d dovecot-lmtpd dovecot-mysql´  
+`apt update dovecot-core dovecot-imapd dovecot-pop3d dovecot-lmtpd dovecot-mysql`   
 Sortez du container avec:  
 `exit`  
 Enfin relancer le container:  
