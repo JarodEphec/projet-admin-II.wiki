@@ -159,7 +159,7 @@ netstat -ant | grep NUM_DE_PORT
 Entrer dans le docker de mariaDB avec:  
 `docker exec -it dbWoodyToys mysql -u root -p`  
 Accéder ensuite à la db woodyToys:  
-`USE DATABASE woodytoys;`  
+`USE woodytoys;`  
 Puis vérifier que l'utilisateur se trouve bien dans la db grâce à:
 ```MySQL
 SELECT * FROM users WHERE email=EMAIL_A_RECHERCHER
