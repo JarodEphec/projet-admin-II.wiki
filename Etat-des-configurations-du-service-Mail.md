@@ -391,7 +391,7 @@ connect = host=172.17.0.3 dbname=woodyToys user=admin password=validerSVP
 default_pass_scheme = SHA512-CRYPT
 password_query = SELECT email as user, password FROM users WHERE email='%u';
 ```
-Maintenant remplacer le fichier `/etc/dovecot/conf.d/10-master.conf` par:
+Enfin remplacer le fichier `/etc/dovecot/conf.d/10-master.conf` par:
 ```
 #default_process_limit = 100
 #default_client_limit = 1000
