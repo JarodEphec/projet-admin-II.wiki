@@ -2,7 +2,7 @@
 
 Le client, Mr Cooper, souhaite héberger trois sites différents dans son infrastructure dont deux sites destinés au public:
 - un site vitrine pour les clients de l'entreprise qui serra statique (en HTML/CSS): www.woodyToys.be
-- un site "B2B" pour les revendeurs de produits de l'entreprise (en PHP/MySQL): www.b2b.woodyToys.be
+- un site "B2B" pour les revendeurs de produits de l'entreprise (en PHP/MySQL): b2b.woodyToys.be
 
 
 # Identification et comparaison des solutions possibles
