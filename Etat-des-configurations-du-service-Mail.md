@@ -25,7 +25,7 @@ GRANT SELECT ON woodyToys.* TO 'admin'@'127.0.0.1';
 FLUSH PRIVILEGES;
 ```
 
-Accéder maintenant dans la db grâce à `USE woodyToys;´ et créer 3 tables:
+Accéder maintenant dans la db grâce à `USE woodyToys;` et créer 3 tables:
 
 ### La table "domains" ###
 
