@@ -8,6 +8,15 @@
 
 ## Répartition des tâches
 
+|   | DNS  | Web  | Services internes  | Mail  | VoIP  | Prototype   |
+|---|---|---|---|---|---|---|
+| **Analyse**  | Nathan  | Nathan  | Jarod  | Raphaël   | Raphaël  | Jarod    |
+| **Configuration**  | Raphael  |  Jarod  |  Raphaël    | Nathan    |  Jarod    | Nathan    |
+| **Documentation**  | Raphael  |  Jarod   |  Raphaël    | Nathan      | Jarod    |  Nathan     |
+| **Sécurisation**  | Jarod  | Jarod      |Nathan   |  Raphael  | Nathan      |  Raphael   |
+
+
+## Etat d'avancement
 
 |   | DNS  | Web  | Services internes  | Mail  | VoIP  | Prototype   |
 |---|---|---|---|---|---|---|
@@ -16,14 +25,7 @@
 | **Documentation**  | V  |  X   |  X    | X| X    |  X|
 | **Sécurisation**  | V | X      |X|  X  | X      |  X|
 
-## Etat d'avancement
-
-|   | DNS  | Web  | Services internes  | Mail  | VoIP  | Prototype   |
-|---|---|---|---|---|---|---|
-| **Analyse**  | Nathan  | Nathan  | Jarod  | Raphaël   | Raphaël  | Jarod    |
-| **Configuration**  | Raphael  |  Jarod  |  Raphaël    | Nathan    |  Jarod    | Nathan    |
-| **Documentation**  | Raphael  |  Jarod   |  Raphaël    | Nathan      | Jarod    |  Nathan     |
-| **Sécurisation**  | Jarod  | Jarod      |Nathan   |  Raphael  | Nathan      |  Raphael   | 
+ 
 ## Plan de travail
 
 | Semaine  | A terminer  |
