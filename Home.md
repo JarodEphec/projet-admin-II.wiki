@@ -1,5 +1,3 @@
-Ce wiki est un template qui vous est proposé afin de réaliser le wiki documentant votre projet pour le cours Admin II.  
-
 # Accueil
 
 ## Informations sur le groupe
@@ -10,16 +8,22 @@ Ce wiki est un template qui vous est proposé afin de réaliser le wiki document
 
 ## Répartition des tâches
 
-**ATTENTION** : Certaines étapes valent 2 étoiles, d'autres 3.  Assurez-vous bien que votre répartition permette à chaque étudiant d'obtenir 5 étoiles pour chaque compétence de base! 
+
+|   | DNS  | Web  | Services internes  | Mail  | VoIP  | Prototype   |
+|---|---|---|---|---|---|---|
+| **Analyse**  | X | X  | X  | X| X  | X|
+| **Configuration**  | V  |  X|  X| X|  X| X|
+| **Documentation**  | V  |  X   |  X    | X| X    |  X|
+| **Sécurisation**  | V | X      |X|  X  | X      |  X|
+
+## Etat d'avancement
 
 |   | DNS  | Web  | Services internes  | Mail  | VoIP  | Prototype   |
 |---|---|---|---|---|---|---|
 | **Analyse**  | Nathan  | Nathan  | Jarod  | Raphaël   | Raphaël  | Jarod    |
 | **Configuration**  | Raphael  |  Jarod  |  Raphaël    | Nathan    |  Jarod    | Nathan    |
 | **Documentation**  | Raphael  |  Jarod   |  Raphaël    | Nathan      | Jarod    |  Nathan     |
-| **Sécurisation**  | Jarod  | Jarod      |Nathan   |  Raphael  | Nathan      |  Raphael   |
-
-
+| **Sécurisation**  | Jarod  | Jarod      |Nathan   |  Raphael  | Nathan      |  Raphael   | 
 ## Plan de travail
 
 | Semaine  | A terminer  |
@@ -32,7 +36,7 @@ Ce wiki est un template qui vous est proposé afin de réaliser le wiki document
 | S9  |   |
 | S10  |   |
 | S11  |   |
-| S12  |   |
+| S12  | Le reste  |
 | Examen  |   |
 
 
