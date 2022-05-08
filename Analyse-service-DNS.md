@@ -31,7 +31,7 @@ souhaite ne pas dépendre de fournisseurs de services extérieurs pour la résol
 
 ## Choix, descriptif précis et justification de la solution
 
-Suite à l'analyse, nous avons décidé d'éliminer DNSmasq et Unbound dont les fonctionnalités ne sont pas aussi complète que leur rivales (notament du point de vue sécurité avec le manque du protocol TSIG) .  
+Suite à l'analyse, nous avons décidé d'éliminer DNSmasq et Unbound dont les fonctionnalités ne sont pas aussi complète que leurs rivaux (notament du point de vue sécurité avec le manque du protocol TSIG) .  
 Nous avons ensuite décidé d'éliminer MicrosoftDNS qui est payant.  
 Il a donc été décider de garder Bind comme solution pour le client. Bind est est un DNS très populaire, il est capable de jouer le rôle de résolveur ainsi que de SOA. Bind possède aussi tous les protocoles de sécurité nécessaire et est capable de gérer l'IPV6.
 En conclusion Bind est un DNS complet, polyvalent et gratuit: parfait pour répondre au besoins du client.
