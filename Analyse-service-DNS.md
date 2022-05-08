@@ -1,6 +1,6 @@
 # Besoins techniques
 
-Pour répondre à la problématique du client , Mr Cooper, posé dans le cdc :"L’entreprise
+Pour répondre à la problématique du client , Mr Cooper, posée dans le cdc :"L’entreprise
 souhaite ne pas dépendre de fournisseurs de services extérieurs pour la résolution de noms.", il a été décidé d'installé un service dns dans l'infrastructure informatique de l'entreprise.
 
 # Identification et comparaison des solutions possibles
