@@ -16,9 +16,9 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 
 ## Service DNS : 
 
-Analysé| configuré| testé (échec)| documenté| sécurisé 
-----------------------
-OUi | OUI | OUI mais échec | OUI | OUI
+Analyse| configure| testé (échec)| documentation | sécurisation 
+|--- |--- |--- |--- |---
+Valider | Valider | OUI mais échec | Valider | Valider
 
 ## Service Web : 
 
