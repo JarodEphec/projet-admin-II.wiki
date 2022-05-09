@@ -1,6 +1,12 @@
 # Conventions et bonnes pratiques pour le repository
+## Structure des fichiers sur le github
 
-Présentation et explication de vos conventions.  
+Les dossiers sur le github sont organisé de la façon suivante: Nom_de_la_partie (mail, web, dns,...)/Nom_du_service/Fichiers_de_configuration.  
+Seule les fichiers de configurations qui ont été modifiés sont présent sur github et ces derniers doivent être structuré de la même manière qu'ils se trouvent dans le service.  
+
+## Les commits
+
+Les messages de commits doivent être écrit de la manière suivante: "NOM_DU_SERVICE_IMPACTER: message de commit"
 
 # Workflow de développement
 
@@ -8,15 +14,17 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 
 # Etat d'avancement et de fonctionnement du prototype
 
-## Service 1 : 
+## Service DNS : 
 
-Configuré et testé, documentation encore à faire
+Analysé| configuré| testé (échec)| documenté| sécurisé 
+----------------------
+OUi | OUI | OUI mais échec | OUI | OUI
 
-## Service 2 : 
+## Service Web : 
 
 Configuré, mais bug en cours de résolution : Les utilisateurs internes ne peuvent pas utiliser le service.  
 
-## Service 3 : 
+## Service  : 
 
 En cours de configuration
 
