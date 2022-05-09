@@ -10,7 +10,13 @@ Les messages de commits doivent être écrit de la manière suivante: "NOM_DU_SE
 
 # Workflow de développement
 
-Explication + schéma de toutes les étapes depuis l'édition d'un fichier de configuration en local jusqu'au déploiement dans un container sur un VPS.  
+![image](https://user-images.githubusercontent.com/62069633/167411456-6f00195f-4732-4a58-ac60-db68d81a8fa3.png) 
+- 1. La première chose consiste à choisir une image de base pour le container Docker. Par défaut nous conseillons un container ubuntu:latest mais rien n'empêche de choisir une autre image (par exemple une image spécialisé dans le service concerner).
+- 2. Grâce à la commande `apt install`, il faut installer le service souhaiter ainsi que ces dépendances.
+- 3. Ensuite, il faut modifier les fichiers de configuration pour adapter le service aux besoin du client.
+- 4. Viens maintenant une phase de test pour s'assurer que le service fonctionne comme on le souhaite.
+- 5. La création d'un dockerfile permet l'automatisation du déploiement du service.
+- 6. Enfin un test final prends place pour s'assurer que le déploiment  
 
 # Etat d'avancement et de fonctionnement du prototype
 
@@ -22,25 +28,28 @@ Valider | Valider | OUI mais échec | Valider | Valider
 
 ## Service Web : 
 
-Configuré, mais bug en cours de résolution : Les utilisateurs internes ne peuvent pas utiliser le service.  
+Analyse| configure| testé (échec)| documentation | sécurisation 
+|--- |--- |--- |--- |---
+En attente de validation | NON| NON | NON| NON
 
-## Service  : 
+## Service interne: 
 
-En cours de configuration
+Analyse| configure| testé (échec)| documentation | sécurisation 
+|--- |--- |--- |--- |---
+En attente de validation | NON| NON | NON| NON
 
-Etc. 
+## Service mail: 
+
+Analyse| configure| testé (échec)| documentation | sécurisation 
+|--- |--- |--- |--- |---
+Valider | En attente de validation| en attente du DNS| En attente de validation| NON
+
+## Service VOIP: 
+
+Analyse| configure| testé (échec)| documentation | sécurisation 
+|--- |--- |--- |--- |---
+En attente de validation| NON| NON| NON| NON
 
 # Organisation du travail
 
-Description du mode de fonctionnement 
-
-## Bilan 1 au XX/XX 
-
-Qu'est ce qui fonctionne dans notre méthode de travail?  Qu'est ce qui ne fonctionne pas?  Que modifie-t'on pour la suite
-
-## Bilan 2 au XX/XX 
-
-Qu'est ce qui fonctionne?  Qu'est ce qui ne fonctionne pas?  Les mesures prises la dernière fois sont-elles efficaces?  Que modifie-t'on pour la suite
-
-Etc.  
-
+Les différentes parties ont été distribué équitablement entre tous les membres et chacun est responsable de sa partie. Si quelqu'un rencontre des difficultés avec sa partie il peut poser des questions dans le discord ou bien placer une date pour un call de groupe.
