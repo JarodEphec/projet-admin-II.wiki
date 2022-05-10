@@ -152,6 +152,26 @@ Entrer dans le container contenant le service avec:
 Et vérifier que le port utilisé soit bien ouvert (25 pour les mails et 3306 pour la db) avec:  
 netstat -ant | grep NUM_DE_PORT
 
+## Vérifier que postfix puisse récupérer les données dans la db
+Entrer dans le container contenant le service avec:  
+`docker exec -it NOM_DU_CONTAINER bash`  
+Exécuter les commandes suivantes et vérifier que la réponse soit bien 1:
+```
+postmap -q DOMAINE_A_VERIFIER mysql:/etc/postfix/mysql-virtual-mailbox-domains.cf
+postmap -q EMAIL_A_VERIFER mysql:/etc/postfix/mysql-virtual-mailbox-maps.cf
+postmap -q ALIAS_A_VERIFIER mysql:/etc/postfix/mysql-virtual-alias-maps.cf
+
+```
+
+## Vérifier l'envoie et la réception de mail sur le serveur 
+Entrer dans le container contenant le service avec:  
+`docker exec -it NOM_DU_CONTAINER bash` 
+Installer mailutils avec:   
+`apt-get install mailutils`
+Essayez d'envoyer un mail grâce à la commande:
+`echo "VOTRE_EMAIL" | sudo mail -s "SUJET_DU_MAIL" ADRESSE_MAIL_EXTERNE -aFrom:ADRESSE_MAIL_INTERNE`
+
+
 # Erreurs fréquentes #
 
 ## Un utilisateur n'a pas ou mal été rentrer dans la DB ##
