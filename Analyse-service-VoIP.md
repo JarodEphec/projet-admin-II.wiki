@@ -56,16 +56,16 @@ Après notre analyse les 2 finalistes qui ressorte le plus son Asterisk et 3CX p
 |---|---| 
 | Secrétariat | 1->25 |
 | Direction | 26->50 |
+| Atelier| 51->99 |
 | Atelier Fix| 51 |
-| Atelier| 52->99 |
+| Hangar | 100->149 |
 | Hangar Fix| 100 |
-| Hangar | 101->149 |
+| Comptabilité| 150->200 |
 | Comptabilité Fix n°1 | 150 |
 | Comptabilité Fix n°2 | 151 |
-| Comptabilité| 152->199 |
 | Comptabilité Commun | 200 |
 | Commerciaux Fix| 201 |
-| Commerciaux | 202->249 |
+| Commerciaux | 201->249 |
 | Employer | 250 -> 350 |
 
 # Source 
