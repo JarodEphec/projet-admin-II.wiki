@@ -20,7 +20,7 @@
 
 |   | DNS  | Web  | Services internes  | Mail  | VoIP  | Prototype   |
 |---|---|---|---|---|---|---|
-| **Analyse**        | X | V | X | V | X | X |
+| **Analyse**        | X | V | X | V | V | X |
 | **Configuration**  | V | X | X | X | X | X |
 | **Documentation**  | V | X | X | V | X | X |
 | **Sécurisation**   | V | X | X | X | X | X |
