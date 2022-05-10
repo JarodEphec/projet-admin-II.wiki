@@ -167,9 +167,13 @@ postmap -q ALIAS_A_VERIFIER mysql:/etc/postfix/mysql-virtual-alias-maps.cf
 Entrer dans le container contenant le service avec:  
 `docker exec -it NOM_DU_CONTAINER bash` 
 Installer mailutils avec:   
-`apt-get install mailutils`
-Essayez d'envoyer un mail grâce à la commande:
-`echo "VOTRE_EMAIL" | sudo mail -s "SUJET_DU_MAIL" ADRESSE_MAIL_EXTERNE -aFrom:ADRESSE_MAIL_INTERNE`
+`apt-get install mailutils`  
+Essayez d'envoyer un mail grâce à la commande:  
+`echo "VOTRE_EMAIL" | sudo mail -s "SUJET_DU_MAIL" ADRESSE_MAIL_EXTERNE -aFrom:ADRESSE_MAIL_INTERNE`  
+Vérifier sur l'adresse mail externe que vous avez bien reçu le mail et envoyer en un mail sur un email interne.  
+Enfin vérifier que vous avez bien reçu le mail grâce à:  
+`mail -f /var/mail/vhosts/m1-2.ephec-ti.be/USER`
+
 
 
 # Erreurs fréquentes #
