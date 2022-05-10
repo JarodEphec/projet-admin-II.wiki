@@ -22,31 +22,31 @@ Les messages de commits doivent être écrit de la manière suivante: "NOM_DU_SE
 
 ## Service DNS : 
 
-Analyse| configure| testé (échec)| documentation | sécurisation 
+Analyse| configure| testé | documentation | sécurisation 
 |--- |--- |--- |--- |---
 Valider | Valider | OUI mais échec | Valider | Valider
 
 ## Service Web : 
 
-Analyse| configure| testé (échec)| documentation | sécurisation 
+Analyse| configure| testé | documentation | sécurisation 
 |--- |--- |--- |--- |---
 Valider | NON| NON | NON| NON
 
 ## Service interne: 
 
-Analyse| configure| testé (échec)| documentation | sécurisation 
+Analyse| configure| testé | documentation | sécurisation 
 |--- |--- |--- |--- |---
 En attente de validation | NON| NON | NON| NON
 
 ## Service mail: 
 
-Analyse| configure| testé (échec)| documentation | sécurisation 
+Analyse| configure| testé | documentation | sécurisation 
 |--- |--- |--- |--- |---
 Valider | En attente de validation| en attente du DNS | Valider | NON
 
 ## Service VOIP: 
 
-Analyse| configure| testé (échec)| documentation | sécurisation 
+Analyse| configure| testé | documentation | sécurisation 
 |--- |--- |--- |--- |---
 En attente de validation| NON| NON| NON| NON
 
