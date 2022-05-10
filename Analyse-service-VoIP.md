@@ -64,8 +64,8 @@ Après notre analyse les 2 finalistes qui ressorte le plus son Asterisk et 3CX p
 | Comptabilité Fix n°1 | 150 |
 | Comptabilité Fix n°2 | 151 |
 | Comptabilité Commun | 200 |
-| Commerciaux Fix| 201 |
 | Commerciaux | 201->249 |
+| Commerciaux Fix| 201 |
 | Employer | 250 -> 350 |
 
 # Source 
