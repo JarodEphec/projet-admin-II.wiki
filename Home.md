@@ -20,10 +20,10 @@
 
 |   | DNS  | Web  | Services internes  | Mail  | VoIP  | Prototype   |
 |---|---|---|---|---|---|---|
-| **Analyse**  | X | X  | X  | V| X  | X|
-| **Configuration**  | V  |  X|  X| X|  X| X|
-| **Documentation**  | V  |  X   |  X    | X| X    |  X|
-| **Sécurisation**  | V | X      |X|  X  | X      |  X|
+| **Analyse**        | X | V | X | V | X | X |
+| **Configuration**  | V | X | X | X | X | X |
+| **Documentation**  | V | X | X | V | X | X |
+| **Sécurisation**   | V | X | X | X | X | X |
 
  
 ## Plan de travail
