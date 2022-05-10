@@ -30,7 +30,7 @@ Valider | Valider | OUI mais échec | Valider | Valider
 
 Analyse| configure| testé (échec)| documentation | sécurisation 
 |--- |--- |--- |--- |---
-En attente de validation | NON| NON | NON| NON
+Valider | NON| NON | NON| NON
 
 ## Service interne: 
 
@@ -42,7 +42,7 @@ En attente de validation | NON| NON | NON| NON
 
 Analyse| configure| testé (échec)| documentation | sécurisation 
 |--- |--- |--- |--- |---
-Valider | En attente de validation| en attente du DNS| En attente de validation| NON
+Valider | En attente de validation| en attente du DNS | Valider | NON
 
 ## Service VOIP: 
 
