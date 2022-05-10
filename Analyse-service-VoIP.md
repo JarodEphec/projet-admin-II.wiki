@@ -57,14 +57,16 @@ Après notre analyse les 2 finalistes qui ressorte le plus son Asterisk et 3CX p
 | Secrétariat | 1->25 |
 | Direction | 26->50 |
 | Atelier Fix| 51 |
-| Hangar Fix| 52 |
-| Comptabilité Fix n°1 | 53 |
-| Comptabilité Fix n°2 | 54 |
-| Comptabilité| 55->99 |
-| Comptabilité Commun | 100 |
-| Commerciaux Fix| 101 |
-| Commerciaux | 102->150 |
-| Employer | 151 -> 250 |
+| Atelier| 52->99 |
+| Hangar Fix| 100 |
+| Hangar | 101->149 |
+| Comptabilité Fix n°1 | 150 |
+| Comptabilité Fix n°2 | 151 |
+| Comptabilité| 152->199 |
+| Comptabilité Commun | 200 |
+| Commerciaux Fix| 201 |
+| Commerciaux | 202->249 |
+| Employer | 250 -> 350 |
 
 # Source 
 https://www.techtarget.com/searchunifiedcommunications/definition/Avaya , Consulté le 06-05-22 <br>
