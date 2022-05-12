@@ -12,7 +12,8 @@ Mettre en place les mesures suivantes : <br>
 * Mettre du cryptage en place avec SSL/TLS<br><br>
 * Activer un filtre anti-spam<br><br>
 * Configurer le serveur pour empêcher le relais de mail<br><br>
-* Mettre en place un reverse DNS
+* Mettre en place un reverse DNS<br><br>
+* Activer un anti-virus
 
 # Choix des contre-mesures et justification.
 
