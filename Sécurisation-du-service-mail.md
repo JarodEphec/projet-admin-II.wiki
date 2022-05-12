@@ -1,0 +1,19 @@
+# Identification des risques
+* **malwares** : Ce sont des éléments que l'on peut retrouver dans des pièce jointes a un mail ou fois la pièce ouvert l'installation du malwares est automatique.<br> Une fois installer il va essayer de soit faire des dégâts, trouver des accès pas autoriser ou juste perturber le système.<br><br>
+* **hoax** : Ce sont des mails qui tente de transmettre de fausse informations pour affecter la réputation d'une société.<br><br>
+* **spams** : Envoie de mail de façon répéter avec de message publicitaire, peut aussi être utiliser pour saturé de boite mail ou ralentir de server mail.<br><br>
+* **phishing** : C'est un mail qui semble provenir d'une compagnie normal et qui tente de faire dévoiler des informations au utilisateur tels que leur numéro de carte de crédit, mot de passe, etc<br><br>
+* **spoofing** : C'est l'usurpation de l'identité de quelqu'un en ce fessant passer pour cette personne au près de la victime.<br><br>
+
+# Contre-mesures contrant les risques identifiés
+
+Mettre en place les mesures suivantes : <br>
+* Il faut mettre en place de l'authentification avec les normes SPF et DKIM potentiellement DMARC.<br><br>
+* Mettre du cryptage en place avec SSL/TLS<br><br>
+* Activer un filtre anti-spam<br><br>
+* Configurer le serveur pour empêcher le relais de mail<br><br>
+* Mettre en place un reverse DNS
+
+# Choix des contre-mesures et justification.
+
+soon...
