@@ -19,9 +19,9 @@ Mettre en place les mesures suivantes : <br>
 soon...
 
 # Source
-http://igm.univ-mlv.fr/~dr/XPOSE2009/Nouveaux%20services%20de%20messagerie%20electronique/risques.html , Consulter le 12-05-22
-https://www.cases.lu/publications/recommendationsecuring/Recommendations4securingEmailServer_fr.html , Consulter le 12-05-22
-https://www.openhost-network.com/blog/5-moyens-securiser-mails/ , Consulter le 12-05-22
-https://www.mailgenius.com/knowledge/reverse-dns/ , Consulter le 12-05-22
-https://www.polemb.net/les-differents-types-de-virus-informatique-expliques/ , Consulter le 12-05-22
+http://igm.univ-mlv.fr/~dr/XPOSE2009/Nouveaux%20services%20de%20messagerie%20electronique/risques.html , Consulter le 12-05-22<br>
+https://www.cases.lu/publications/recommendationsecuring/Recommendations4securingEmailServer_fr.html , Consulter le 12-05-22<br>
+https://www.openhost-network.com/blog/5-moyens-securiser-mails/ , Consulter le 12-05-22<br>
+https://www.mailgenius.com/knowledge/reverse-dns/ , Consulter le 12-05-22<br>
+https://www.polemb.net/les-differents-types-de-virus-informatique-expliques/ , Consulter le 12-05-22<br>
 https://www.novagraaf.com/fr/vision/noms-de-domaine-les-risques-de-le-mail-spoofing , Consulter le 12-05-22
