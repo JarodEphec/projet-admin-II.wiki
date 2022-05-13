@@ -88,7 +88,11 @@ opendkim devient proprietaire du fichier dkim.private : <br>
 ```chown opendkim:opendkim dkim.private``` <br> <br>
 Ajouter ces ligne dans main.cf de postfix : <br>
 ```
-```
+milter_default_action = accept
+milter_protocol = 2
+smtpd_milters = inet:127.0.0.1:8891
+non_smtpd_milters = $smtpd_milters
+``` 
 Il faut vider tout ce qui ce trouve dans /etc/default/opendkim (car ceci prend le dessus sur le .conf) et écrire ceci dans /etc/opendkim.conf : <br>
 ```
 Syslog yes
@@ -126,10 +130,29 @@ localhost
 ::1
 *.m1-2.ephec-ti.be
 ```
+
+## DMARC & SPF
+
+Il faut ajouter des records dans le soa externe comme ceci : <br>
+**SPF Record** <br>
+```@   IN  TXT  "v=spf1 include:mail.m1-2.ephec-ti.be ip4:176.96.231.200 -all``` <br> <br>
+**DMARC Record** <br>
+```_dmarc   IN  TXT  "v=DMARC1; p=none;"``` <br> <br>
+
+## OrangeAssassin
+
+OrangeAssassin est un anti-spam assez récent qui est développer en python. C'est l'évolution de SpamAssassin et contient donc tout les plugins de celui-ci et supporte le développement de nouveau plugins. Il est openSource et compatible avec linux. Il est plutôt optimiser et pas trop gourmand sur le CPU et la mémoire. Dans ces features nous retrouver le scan de mail pour les malwares, le spam, phishing et autres. Il reconnait aussi les attaque cibler sur les fail de sécurité et renforce donc la sécurité du réseau.<br>
+
+Pour l'installer il faut allez sur gitHub cloner le repository installer tout les requirements et run le setup.py puis run le html.<br>
+![](https://i.goopics.net/lspch8.png)
+Un script génère même un fichier doc pour vous aider si besoin.
 # Source
 http://igm.univ-mlv.fr/~dr/XPOSE2009/Nouveaux%20services%20de%20messagerie%20electronique/risques.html , Consulter le 12-05-22<br>
 https://www.cases.lu/publications/recommendationsecuring/Recommendations4securingEmailServer_fr.html , Consulter le 12-05-22<br>
 https://www.openhost-network.com/blog/5-moyens-securiser-mails/ , Consulter le 12-05-22<br>
 https://www.mailgenius.com/knowledge/reverse-dns/ , Consulter le 12-05-22<br>
 https://www.polemb.net/les-differents-types-de-virus-informatique-expliques/ , Consulter le 12-05-22<br>
-https://www.novagraaf.com/fr/vision/noms-de-domaine-les-risques-de-le-mail-spoofing , Consulter le 12-05-22
+https://www.novagraaf.com/fr/vision/noms-de-domaine-les-risques-de-le-mail-spoofing , Consulter le 12-05-22<br>
+https://www.techticity.com/howto/how-to-create-a-mail-server-with-ssl-tls-on-linux/ , Consulter le 12-05-22<br>
+https://www.comodo.com/home/email-security/best-open-source-anti-spam.php#:~:text=The%20top%20most%20Open%20Source,Apache%20SpamAssassin , Consulter le 12-05-22<br>
+https://orangeassassin.readthedocs.io/en/v1.0b/intro.html#running-tests , Consulter le 12-05-22<br>
