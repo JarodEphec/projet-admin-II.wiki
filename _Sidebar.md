@@ -14,7 +14,9 @@
 
 # Services internes
 * [Analyse du service Services internes](https://github.com/JarodEphec/projet-admin-II/wiki/Analyse-du-service-Services-internes)
-
+* [[Etat des configurations du service Services internes]]
+* [[Documentation du service Services internes]]
+* [[Sécurisation du service Services internes]]
 
 # Service Mail
 * [[Analyse service mail]]
