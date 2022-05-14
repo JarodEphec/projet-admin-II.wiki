@@ -1,9 +1,9 @@
 # Identification des risques
-* **malwares** : Ce sont des éléments que l'on peut retrouver dans des pièce jointes a un mail ou fois la pièce ouvert l'installation du malwares est automatique.<br> Une fois installer il va essayer de soit faire des dégâts, trouver des accès pas autoriser ou juste perturber le système.<br><br>
-* **hoax** : Ce sont des mails qui tente de transmettre de fausse informations pour affecter la réputation d'une société.<br><br>
-* **spams** : Envoie de mail de façon répéter avec de message publicitaire, peut aussi être utiliser pour saturé de boite mail ou ralentir de server mail.<br><br>
-* **phishing** : C'est un mail qui semble provenir d'une compagnie normal et qui tente de faire dévoiler des informations au utilisateur tels que leur numéro de carte de crédit, mot de passe, etc<br><br>
-* **spoofing** : C'est l'usurpation de l'identité de quelqu'un en ce fessant passer pour cette personne au près de la victime.<br><br>
+* **malwares** : Ce sont des éléments que l'on peut retrouver dans des pièces jointes a un mail ou fois la pièce ouverte l'installation du malware est automatique.<br> Une fois installé il va essayer de soi faire des dégâts ou trouver des accès pas autoriser ou juste perturber le système.<br><br>
+* **hoax** : Ce sont des mails qui tentenr de transmettre de fausses informations pour affecter la réputation d'une société.<br><br>
+* **spams** : Envoi de mail de façon répéter avec de message publicitaire, peut aussi être utilisé pour saturer de boîte mail ou ralentir de serveur mail.<br><br>
+* **phishing** : C'est un mail qui semble provenir d'une compagnie normale et qui tente de faire dévoiler des informations aux utilisateurs tels que leur numéro de carte de crédit, mot de passe, etc.<br><br>
+* **spoofing** : C'est l'usurpation de l'identité de quelqu'un en se fessant passer pour cette personne auprès de la victime.<br><br>
 
 # Contre-mesures contrant les risques identifiés
 
@@ -19,13 +19,13 @@ Mettre en place les mesures suivantes : <br>
 
 ## SSL/TLS
 
-Tout d'abord nous allons commencer par chiffrer nos envoie de mail : <br>
+Tout d'abord nous allons commencer par chiffrer nos envoies de mail : <br>
 
-Pour cela nous allons utiliser SSL/TLS qui sont des protocole open source qui vont nous permettre de générer des clé et d'authentifier le server et donc de sécurisée nos échange.
+Pour cela nous allons utiliser SSL/TLS qui sont des protocoles opens source qui vont nous permettre de générer des clés et d'authentifier le serveur et donc de sécuriser nos échanges.
 
 Installer SSL:<br>
 ```apt install openssl```<br><br>
-Tout d'abord nous allons crée le dossier ou les clé vont être stocker :<br>
+Tout d'abord nous allons crées le dossier ou les clés vont être stockées :<br>
 ```mkdir ~/mailcerts```<br><br>
 Puis nous allons générer un certificat CA puis notre ROOT CA et une clé:<br>
 
@@ -34,11 +34,11 @@ openssl genrsa -des3 -out mail.domain.tld.key 2048
 openssl req -new -key mail.domain.tld.key -out mail.domain.tld.csr
 openssl x509 -req -days 365 -in mail.domain.tld.csr -signkey mail.domain.tld.key -out mail.domain.tld.crt
 ```
-Retirer le mot de passe pour eviter que postfix le demande a chaque redémarage :<br>
+Retirer le mot de passe pour éviter que postfix le demande à chaque redémarrage :<br>
 ```openssl rsa -in mail.domain.tld.key -out mail.domain.tld.key.nopass```<br><br>
 Crée le handshake TLS:<br>
 ```openssl req -new -x509 -extensions v3_ca -keyout WoodyToyskey.pem -out WoodyToyscert.pem -days 3650```<br><br>
-Mettre les clé dans les bon dossiers et les permissions d'accès :
+Mettre les clés dans les bons dossiers et les permissions d'accès :
 
 ```
 sudo mkdir -p /etc/ssl/private/; 
@@ -51,7 +51,7 @@ sudo cp WoodyToyskey.pem /etc/ssl/private/;
 sudo cp WoodyToyscert.pem /etc/ssl/certs/
 ``` 
 
-Derniere étape modifier le main.cf :<br>
+Dernière étape modifier le main.cf :<br>
 
 ```
 smtpd_tls_cert_file = /etc/ssl/certs/mail.domain.tld.crt
@@ -76,24 +76,24 @@ ssl=required
 ssl_cert = </etc/ssl/certs/mail.domain.tld.crt
 ssl_key = </etc/ssl/private/mail.domain.tld.key
 ```
-Puis redémarrer vos serveurs pour que les changements prenne place.
+Puis redémarrer vos serveurs pour que les changements prennent place.
 
 ## DKIM
 
 Installer OpenDkim puis générer une clé:<br>
 ```opendkim-genkey -b 2048 -d m1-2.ephec-ti.be -s dkim```<br><br>
-Cela va vous générer 2 fichier 1 dkim.private qu'il ne faut pas partager et 1 dkim.txt qu'il faut ajouter dans le soa externe sous la forme suivante :<br>
+Cela va vous générer 2 fichiers 1 dkim.private qu'il ne faut pas partager et 1 dkim.txt qu'il faut ajouter dans le soa externe sous la forme suivante :<br>
 ```dkim._domainkey   IN   TXT   ("v=DKIM1; h=sha256; k=rsa;" "p=chaine de caratere du fichier")```<br><br>
 opendkim devient proprietaire du fichier dkim.private : <br>
 ```chown opendkim:opendkim dkim.private``` <br> <br>
-Ajouter ces ligne dans main.cf de postfix : <br>
+Ajouter ces lignes dans main.cf de postfix : <br>
 ```
 milter_default_action = accept
 milter_protocol = 2
 smtpd_milters = inet:127.0.0.1:8891
 non_smtpd_milters = $smtpd_milters
 ``` 
-Il faut vider tout ce qui ce trouve dans /etc/default/opendkim (car ceci prend le dessus sur le .conf) et écrire ceci dans /etc/opendkim.conf : <br>
+Il faut vider tout ce qui se trouve dans /etc/default/opendkim (car ceci prend le dessus sur le .conf) et écrire ceci dans /etc/opendkim.conf : <br>
 ```
 Syslog yes
 UMask 002
@@ -114,7 +114,7 @@ ExternalIgnoreList /etc/opendkim/trusted.hosts
 InternalHosts /etc/opendkim/trusted.hosts
 Socket inet:8891@127.0.0.1
 ```
-Puis pour finir il faut donner les permission a opendkim sur son dossier lire écrire exécuter une fois cela fait il faut modifier les fichiers signing.table, key.table et trusted.hosts comme ceci : <br> <br>
+Puis pour finir il faut donner les permissions a opendkim sur son dossier lire écrire exécuter une fois cela fait il faut modifier les fichiers signing.table, key.table et trusted.hosts comme ceci : <br> <br>
 **signing.table**
 ```
 *@m1-2.ephec-ti.be default._domainkey.m1-2.ephec-ti.be
@@ -141,9 +141,9 @@ Il faut ajouter des records dans le soa externe comme ceci : <br>
 
 ## OrangeAssassin
 
-OrangeAssassin est un anti-spam assez récent qui est développer en python. C'est l'évolution de SpamAssassin et contient donc tout les plugins de celui-ci et supporte le développement de nouveau plugins. Il est openSource et compatible avec linux. Il est plutôt optimiser et pas trop gourmand sur le CPU et la mémoire. Dans ces features nous retrouver le scan de mail pour les malwares, le spam, phishing et autres. Il reconnait aussi les attaque cibler sur les fail de sécurité et renforce donc la sécurité du réseau.<br>
+OrangeAssassin est un anti-spam assez récent qui est développé en python. C'est l'évolution de SpamAssassin et contient donc tous les plugins de celui-ci et supporte le développement de nouveaux plugins. Il est Open Source et compatible avec Linux. Il est plutôt optimisé et pas trop gourmand sur le CPU et la mémoire. Dans ces features nous retrouvons le scan de mail pour les malwares, le spam, phishing et autres. Il reconnaît aussi les attaques cibler sur les fails de sécurité et renforce donc la sécurité du réseau.<br>
 
-Pour l'installer il faut allez sur gitHub cloner le repository installer tout les requirements et run le setup.py puis run le html.<br>
+Pour l'installer il faut aller sur gitHub cloner le repository installer tous les requirements et run le setup.py puis run le html.<br>
 ![](https://i.goopics.net/lspch8.png)
 Un script génère même un fichier doc pour vous aider si besoin.
 # Source
