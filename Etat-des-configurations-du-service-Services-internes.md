@@ -155,3 +155,43 @@ zone "m1-2.ephec-ti.be" IN {
     forward only;
 };
 ```
+
+# Ajout de NextCloud
+
+1. Aller sur le site de Next cloud et télécharger l'archive<br>
+ https://nextcloud.com/install/ <br><br>
+2. Puis allez voire le guide qui fait un walkthrough et explique les prerequis au lien suivant https://docs.nextcloud.com/server/latest/admin_manual/installation/source_installation.html<br><br>
+3. Dans votre server apache il faut installer les fichier ici <br>
+```/etc/apache2/sites-available/nextcloud.conf```<br><br>
+4. Dans nextcloud.conf il faut modifier les chemin par ce qui correspond a votre systeme.<br>
+5. Pour ajouter le virtual Host il faut ajout cette config dans nextcloud.conf<br>
+```
+<VirtualHost *:80>
+  DocumentRoot /var/www/nextcloud/
+  ServerName  your.server.com
+
+  <Directory /var/www/nextcloud/>
+    Require all granted
+    AllowOverride All
+    Options FollowSymLinks MultiViews
+
+    <IfModule mod_dav.c>
+      Dav off
+    </IfModule>
+  </Directory>
+</VirtualHost>
+```
+6. Pour activer le service il faut entrée cette commande <br>
+```a2ensite nextcloud.conf```<br><br>
+7. pour fini l'installation il faut donne l'ownership de nextcloud a son dossier puis entrée la commande suivante : <br>
+```
+sudo chown -R www-data:www-data /var/www/nextcloud/
+sudo -u www-data php occ  maintenance:install --database \
+"mysql" --database-name "nextcloud"  --database-user "root" --database-pass \
+"password" --admin-user "admin" --admin-pass "password"
+```
+## Deuxième manière
+1. Installer ce script : <br>
+```https://github.com/nextcloud/vm/blob/master/nextcloud_install_production.sh/```<br><br>
+2. Exécuter cette commande : <br>
+```sudo bash nextcloud_install_production.sh```<br>
