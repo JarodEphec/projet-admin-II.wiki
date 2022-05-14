@@ -33,7 +33,7 @@ options {
 };
 ```
 
-Puis on ajoute les zones qu'il gères toujours dans named.conf : 
+Puis on ajoute les zones qu'il gère toujours dans named.conf : 
 ```
 zone "intranet.m1-2.ephec-ti.be" IN {
     type master;
@@ -116,7 +116,7 @@ options {
         allow-transfer { none; };
 };
 ```
-On précise quelle zones il doit forward, les 2 zones interne et la zone externe : 
+On précise quelles zones il doit forward, les 2 zones internes et la zone externe : 
 ```
 zone "." IN {
         type hint;
@@ -161,10 +161,10 @@ zone "m1-2.ephec-ti.be" IN {
 1. Aller sur le site de Next cloud et télécharger l'archive<br>
  https://nextcloud.com/install/ <br><br>
 2. Puis allez voire le guide qui fait un walkthrough et explique les prerequis au lien suivant https://docs.nextcloud.com/server/latest/admin_manual/installation/source_installation.html<br><br>
-3. Dans votre server apache il faut installer les fichier ici <br>
+3. Dans votre serveur apache il faut installer les fichiers ici <br>
 ```/etc/apache2/sites-available/nextcloud.conf```<br><br>
-4. Dans nextcloud.conf il faut modifier les chemin par ce qui correspond a votre systeme.<br>
-5. Pour ajouter le virtual Host il faut ajout cette config dans nextcloud.conf<br>
+4. Dans nextcloud.conf il faut modifier les chemins par ce qui correspond à votre système.<br>
+5. Pour ajouter le Virtualhost il faut ajouter cette config dans nextcloud.conf<br>
 ```
 <VirtualHost *:80>
   DocumentRoot /var/www/nextcloud/
@@ -183,9 +183,11 @@ zone "m1-2.ephec-ti.be" IN {
 ```
 6. Pour activer le service il faut entrée cette commande <br>
 ```a2ensite nextcloud.conf```<br><br>
-7. pour fini l'installation il faut donne l'ownership de nextcloud a son dossier puis entrée la commande suivante : <br>
+7. Pour finir l'installation il faut donne l'ownership de nextcloud à son dossier puis entré la commande suivante : <br>
 ```
 sudo chown -R www-data:www-data /var/www/nextcloud/
+```
+```
 sudo -u www-data php occ  maintenance:install --database \
 "mysql" --database-name "nextcloud"  --database-user "root" --database-pass \
 "password" --admin-user "admin" --admin-pass "password"
