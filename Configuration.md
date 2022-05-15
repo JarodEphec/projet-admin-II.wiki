@@ -35,19 +35,19 @@ Valider | NON | NON| NON
 ## Service interne: 
 
 Analyse| configure | documentation | sécurisation 
-|--- |--- |--- |--- |---
+|--- |--- |--- |--- 
 En attente de validation | NON | NON| NON
 
 ## Service mail: 
 
 Analyse| configure| documentation | sécurisation 
-|--- |--- |--- |--- |---
+|--- |--- |--- |--- 
 Valider | En attente de validation | Valider | NON
 
 ## Service VOIP: 
 
 Analyse| configure | documentation | sécurisation 
-|--- |--- |--- |--- |---
+|--- |--- |--- |--- 
 En attente de validation| NON| NON| NON
 
 # Organisation du travail
