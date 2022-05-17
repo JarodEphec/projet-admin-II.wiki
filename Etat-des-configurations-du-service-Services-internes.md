@@ -13,12 +13,12 @@ options {
 
         allow-query {
                 192.168.0.0/24;
-                198.20.0.0/24; // Secrétariat
-                198.20.1.0/24; // Direction
-                198.20.2.0/24; // Atelier
-		198.20.3.0/24; // Compta
-		198.20.4.0/24; // Hangar
-		198.20.5.0/24; // Commerciaux
+                198.20.0.2/24; // Secrétariat
+                198.20.1.2/24; // Direction
+                198.20.2.2/24; // Atelier
+		198.20.3.2/24; // Compta
+		198.20.4.2/24; // Hangar
+		198.20.5.2/24; // Commerciaux
         };
 
         allow-transfer {
@@ -98,12 +98,12 @@ options {
 
         allow-recursion {
             192.168.0.0/24;
-            198.20.0.0/24; // Secrétariat
-            198.20.1.0/24; // Direction
-            198.20.2.0/24; // Atelier
-	    198.20.3.0/24; // Compta
-	    198.20.4.0/24; // Hangar
-	    198.20.5.0/24; // Commerciaux
+            198.20.0.2/24; // Secrétariat
+            198.20.1.2/24; // Direction
+            198.20.2.2/24; // Atelier
+	    198.20.3.2/24; // Compta
+	    198.20.4.2/24; // Hangar
+	    198.20.5.2/24; // Commerciaux
         };
 
 	forwarders {
