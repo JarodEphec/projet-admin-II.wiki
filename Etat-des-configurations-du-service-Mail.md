@@ -335,17 +335,18 @@ Installer maintenant docker grâce à:
 
 ## 2. configurer dovecot ##
 
-Dans le fichoer "dovecot.conf" après
+Tous d'abord configurer le fichier "dovecot.conf" pour activer les protocols et faire le lien avec les autres fichiers de configuration:
 ```
-# Enable installed protocols
 !include_try /usr/share/dovecot/protocols.d/*.protocol
-```
-rajoutez:
-```
 protocols = imap pop3 lmtp
 postmaster_address = postmaster at m1-2.ephec-ti.be
-```
-Dans `/etc/dovecot/conf.d/10-mail.conf` trouver la variable "mail_location" et remplacez la ligne par:
+dict {
+}
+!include conf.d/*.conf
+!include_try local.conf
+
+``` 
+Dans `/etc/dovecot/conf.d/10-mail.conf` trouver la variable "mail_location" qui est l'endroit où se situeront les mails et remplacez la ligne par:
 ```
 mail_location = maildir:/var/mail/vhosts/%d/%n/
 ```
@@ -359,45 +360,25 @@ Maintenant nous allons donné les droits du répertoire mail à vmail que nous m
  useradd -g vmail -u 5000 vmail -d /var/mail
  chown -R vmail:vmail /var/mail
 ```
-Dans le fichier `/etc/dovecot/conf.d/10-auth.conf` décommenter et changer les lignes suivantes:
+Dans le fichier `/etc/dovecot/conf.d/10-auth.conf` copier les lignes suivantes:
 ```
 disable_plaintext_auth = yes
 auth_mechanisms = plain login
 !include auth-system.conf.ext
 !include auth-sql.conf.ext
 ```
-Remplcer le fichier `/etc/dovecot/conf.d/auth-sql.conf.ext` par:
+Rempalcer le fichier `/etc/dovecot/conf.d/auth-sql.conf.ext` (qui permet créer l'authentification des utilisateurs) par:
 ```
-# Authentication for SQL users. Included from 10-auth.conf.
-#
-# <doc/wiki/AuthDatabase.SQL.txt>
-
 passdb {
   driver = sql
-
-  # Path for SQL configuration file, see example-config/dovecot-sql.conf.ext
   args = /etc/dovecot/dovecot-sql.conf.ext
 }
 
-# "prefetch" user database means that the passdb already provided the
-# needed information and there's no need to do a separate userdb lookup.
-# <doc/wiki/UserDatabase.Prefetch.txt>
-#userdb {
-#  driver = prefetch
-#}
-
-#userdb {
-#  driver = sql
-#  args = /etc/dovecot/dovecot-sql.conf.ext
-#}
-
-# If you don't have any user-specific settings, you can avoid the user_query
-# by using userdb static instead of userdb sql, for example:
-# <doc/wiki/UserDatabase.Static.txt>
 userdb {
   driver = static
   args = uid=vmail gid=vmail home=/var/vmail/vhosts/%d/%n
 }
+
 ```
 Pour renseigner dovecot sur la DB, dans le fichier `/etc/dovecot/dovecot-sql.conf.ext` décommenter et changer les variables suivantes:
 ```
@@ -408,41 +389,14 @@ password_query = SELECT email as user, password FROM users WHERE email='%u';
 ```
 Enfin remplacer le fichier `/etc/dovecot/conf.d/10-master.conf` par:
 ```
-#default_process_limit = 100
-#default_client_limit = 1000
-
-# Default VSZ (virtual memory size) limit for service processes. This is mainly
-# intended to catch and kill processes that leak memory before they eat up
-# everything.
-#default_vsz_limit = 256M
-
-# Login user is internally used by login processes. This is the most untrusted
-# user in Dovecot system. It shouldn't have access to anything at all.
-#default_login_user = dovenull
-
-# Internal user is used by unprivileged processes. It should be separate from
-# login user, so that login processes can't disturb other processes.
-#default_internal_user = dovecot
-
 service imap-login {
   inet_listener imap {
     port = 0
   }
   inet_listener imaps {
     port = 993
-    #ssl = yes
+    ssl = yes
   }
-
-  # Number of connections to handle before starting a new process. Typically
-  # the only useful values are 0 (unlimited) or 1. 1 is more secure, but 0
-  # is faster. <doc/wiki/LoginProcess.txt>
-  #service_count = 1
-
-  # Number of processes to always keep waiting for more connections.
-  #process_min_avail = 0
-
-  # If you set service_count=0, you probably need to grow this.
-  #vsz_limit = $default_vsz_limit
 }
 
 service pop3-login {
@@ -451,13 +405,12 @@ service pop3-login {
   }
   inet_listener pop3s {
     port = 995
-    #ssl = yes
+    ssl = yes
   }
 }
 
 service submission-login {
   inet_listener submission {
-    #port = 587
   }
 }
 
@@ -467,78 +420,39 @@ service lmtp {
     user = postfix
     group = postfix
   }
-
-  # Create inet listener only if you can't use the above UNIX socket
-  #inet_listener lmtp {
-    # Avoid making LMTP visible for the entire internet
-    #address =
-    #port =
-  #}
 }
 
 service imap {
-  # Most of the memory goes to mmap()ing files. You may need to increase this
-  # limit if you have huge mailboxes.
-  #vsz_limit = $default_vsz_limit
-
-  # Max. number of IMAP processes (connections)
-  #process_limit = 1024
 }
 
 service pop3 {
-  # Max. number of POP3 processes (connections)
-  #process_limit = 1024
 }
 
 service submission {
-  # Max. number of SMTP Submission processes (connections)
-  #process_limit = 1024
 }
 
 service auth {
-  # auth_socket_path points to this userdb socket by default. It's typically
-  # used by dovecot-lda, doveadm, possibly imap process, etc. Users that have
-  # full permissions to this socket are able to get a list of all usernames and
-  # get the results of everyone's userdb lookups.
-  #
-  # The default 0666 mode allows anyone to connect to the socket, but the
-  # userdb lookups will succeed only if the userdb returns an "uid" field that
-  # matches the caller process's UID. Also if caller's uid or gid matches the
-  # socket's uid or gid the lookup succeeds. Anything else causes a failure.
-  #
-  # To give the caller full permissions to lookup all users, set the mode to
-  # something else than 0666 and Dovecot lets the kernel enforce the
-  # permissions (e.g. 0777 allows everyone full permissions).
   unix_listener auth-userdb {
     mode = 0600
     user = vmail
   }
 
-  # Postfix smtp-auth
   unix_listener /var/spool/postfix/private/auth {
     mode = 0660
     user = postfix
     group = postfix
   }
 
-  # Auth process is run as this user.
   user = dovecot
 }
 
 service auth-worker {
-  # Auth worker process is run as root by default, so that it can access
-  # /etc/shadow. If this isn't necessary, the user should be changed to
-  # $default_internal_user.
   user = vmail
 }
 
 service dict {
-  # If dict proxy is used, mail processes should have access to its socket.
-  # For example: mode=0660, group=vmail and global mail_access_groups=vmail
   unix_listener dict {
-    #mode = 0600
-    #user =
-    #group =
   }
 }
 ```
+Ce fichier renseigne à Dovecot comment utilisé les différents services dont il a besoin.
