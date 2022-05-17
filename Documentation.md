@@ -10,8 +10,6 @@ Pour installer Docker utiliser la commande:
 
 ## Organisation des fichiers
 
-## gestions de utilisateurs
-
 
 # Guide de déploiement 
 
@@ -20,3 +18,9 @@ Pour installer Docker utiliser la commande:
 2. Rendez-vous ensuite dans le répertoire du service souhaiter (ex: cd projet-admin-II/Mail pour installer le mail)
 3. Créer l'image du container grâce à: `docker build -t NOM_QUE_VOUS_SOUHAITER .`
 4. Lancer ensuite le service grâce à la commande docker run que vous trouverez sur le wiki dans la partie configuration du service correspondant.
+
+# Organisation du groupe
+
+Les différentes tâches ont été réparti équitablement entre les différents membres du groupe au début du projet. Chacun est responsable de sa partie mais un groupe Discord est disponible si une personne à besoin de l'aide du groupe.  
+Chaque personne responsable d'une configuration d'un service est aussi responsable de sa documentation pour facilité la rédaction de cette dernière.  
+Une personne faisant la configuration peut si elle le souhaite faire une réunion avec celle s'occupant de l'analyse pour partir sur de bonnes bases (pareil pour la personne s'occupant de la configuration avec celle s'occupant de la configuration). 
