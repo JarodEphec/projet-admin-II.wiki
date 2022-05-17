@@ -104,6 +104,7 @@ options {
 	    198.20.3.0/24; // Compta
 	    198.20.4.0/24; // Hangar
 	    198.20.5.0/24; // Commerciaux
+            127.0.0.1/32;
         };
 
 	forwarders {
