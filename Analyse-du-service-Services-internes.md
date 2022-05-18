@@ -16,7 +16,7 @@ Pour les services internes nous aurons besoin :
 
 Pour le SOA interne et le resolver je fais référence au [tableau comparatif de l'analyse DNS](https://github.com/JarodEphec/projet-admin-II/wiki/Analyse-service-DNS#comparatif) qui répond déjà à cette question.
 
-### Comparatif 
+### Comparatif système de fichier
 
 | Solution | Gratuit | Langage | License | Qualité du code | Dernière version | 
 |---   |---	|---	|---	|---	|---   |
@@ -29,6 +29,10 @@ Pour le SOA interne et le resolver je fais référence au [tableau comparatif de
 ## Choix et justification d'une solution
 
 Pour rester cohérant avec le serveur DNS déjà présent dans le réseau, nous avons décider d'utiliser Bind comme serveur SOA interne et resolver.
+Pour le système de fichier nous avons choisi NextCloud car : 
+* Contrairement a Samba le code du service est bon et le nombre d'utilisateur n'est pas en déclin.  
+* Contrairement a Syncthing il utilise PHP comme langage de programmation et non GO qui reste un langage asser récent et qui n'a pas sue faire ces preuves contrairement au PHP.
+* Contrairment a OWNCloud la dernière version date de moins de deux ans.
 
 ## Schéma du réseau WoodyToys
 
@@ -41,5 +45,10 @@ Conformément au schéma [WoodyToys](https://github.com/JarodEphec/projet-admin-
 * Configurer le serveur pour qu'il soit en état de fonctionnement (c'est a dire qu'il puisse résoudre des requête DNS)
 * Limiter les requêtes aux clients internes
 * Ajouter tout les services local dans le fichier de configuration
+
+## Source
+
+* https://selfhosted.libhunt.com/samba-alternatives
+
 
 
