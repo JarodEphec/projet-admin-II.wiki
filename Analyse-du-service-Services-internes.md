@@ -41,10 +41,13 @@ Conformément au schéma [WoodyToys](https://github.com/JarodEphec/projet-admin-
 
 ## Liste des tâches
 
-* Créé l'image docker bind pour le SOA
+* Créé l'image docker bind pour le SOA interne et pour le resolver
 * Configurer le serveur pour qu'il soit en état de fonctionnement (c'est a dire qu'il puisse résoudre des requête DNS)
 * Limiter les requêtes aux clients internes
 * Ajouter tout les services local dans le fichier de configuration
+* Installer NextCloud
+* Y configurer un système de fichier
+* Y donner l'accès au employer
 
 ## Source
 
