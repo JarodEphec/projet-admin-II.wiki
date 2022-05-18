@@ -1,7 +1,10 @@
 # Risques de sécurité susceptibles de nuire au service :  
-- Attaque DoS ou DDoS : empêche l'utilisation le serveur d'utiliser ces ressources (et donc de fournir le service) en surchargeant ce derniers de requêtes.
-- SPIT (Spam over Internet Telephony) : Tout comme le mail il existe un spam téléphonique. Ce procéder est d'autant plus renforcer en VoIP car il est plus facile de le faire un spam de masse qu'en téléphonie classique. 
-- L'écoute non autorisé: il est tout à fait possible d'intercepter des paquets VoIP (avec une tactique de Man in the Middle par exemple) et ainsi écouter une conversation ou l'enregistré pour plus tard.
+- Attaque DoS ou DDoS : empêche l'utilisation le serveur d'utiliser ces ressources (et donc de fournir le service) en surchargeant ce derniers de requêtes.  
+
+- SPIT (Spam over Internet Telephony) : Tout comme le mail il existe un spam téléphonique. Ce procéder est d'autant plus renforcer en VoIP car il est plus facile de le faire un spam de masse qu'en téléphonie classique.  
+
+- L'écoute non autorisé: il est tout à fait possible d'intercepter des paquets VoIP (avec une tactique de Man in the Middle par exemple) et ainsi écouter une conversation ou l'enregistré pour plus tard.  
+
 - L'injection de paquet RTP: l'attaquant écoute une conversation et copie l'entête des paquets entrant pour créer pleins de paquets de bruits qui perturberont ainsi la communication.
 
 # contre-mesures : 
