@@ -8,17 +8,17 @@ Statut de l'étape : en cours de réalisation
 
 Pour les services internes nous aurons besoin : 
 * D'un serveur SOA interne qui permettra de résoudre toutes les requêtes DNS local et uniquement local pour des raisons de sécurité.
-* D'un résolveur qui permettra au employer de résoudre des adresses de l'extérieur de manière sécurisé.
+* D'un resolver qui permettra au employer de résoudre des adresses de l'extérieur de manière sécurisé.
 * D'un système de fichier qui permettra au employer de stocker et partager des fichier de manière sécuriser au sein de l'entreprise.
 
 
 ## Identification et comparaison des solutions possibles
 
-Pour cette partie je fais référence au [tableau comparatif de l'analyse DNS](https://github.com/JarodEphec/projet-admin-II/wiki/Analyse-service-DNS#comparatif) qui répond déjà à cette question.
+Pour le SOA interne et le resolver je fais référence au [tableau comparatif de l'analyse DNS](https://github.com/JarodEphec/projet-admin-II/wiki/Analyse-service-DNS#comparatif) qui répond déjà à cette question.
 
 ## Choix et justification d'une solution
 
-Pour rester cohérant avec le serveur DNS déjà présent dans le réseau, nous avons décider d'utiliser Bind comme serveur SOA.
+Pour rester cohérant avec le serveur DNS déjà présent dans le réseau, nous avons décider d'utiliser Bind comme serveur SOA interne et resolver.
 
 ## Schéma du réseau WoodyToys
 
