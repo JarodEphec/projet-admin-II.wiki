@@ -16,6 +16,16 @@ Pour les services internes nous aurons besoin :
 
 Pour le SOA interne et le resolver je fais référence au [tableau comparatif de l'analyse DNS](https://github.com/JarodEphec/projet-admin-II/wiki/Analyse-service-DNS#comparatif) qui répond déjà à cette question.
 
+### Comparatif 
+
+| Solution | Gratuit | Langage | License| Qualité du code | Dernière version | 
+|---   |---	|---	|---	|---	|---   |
+| Samba | OUI | C | GNU General Public License v3.0 | Moyen | 2 ans |
+| Syncthing | OUI | GO | Mozilla Public License 2.0 | Bon | 1 ans |
+| Nextcloud | NON | PHP | GNU General Public License v3.0 | Bon | 1 ans |
+| OWNCloud | OUI | PHP | GNU General Public License v3.0 | Bon | 2 ans | 
+
+
 ## Choix et justification d'une solution
 
 Pour rester cohérant avec le serveur DNS déjà présent dans le réseau, nous avons décider d'utiliser Bind comme serveur SOA interne et resolver.
