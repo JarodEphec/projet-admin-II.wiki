@@ -18,11 +18,11 @@ Pour le SOA interne et le resolver je fais référence au [tableau comparatif de
 
 ### Comparatif 
 
-| Solution | Gratuit | Langage | License| Qualité du code | Dernière version | 
+| Solution | Gratuit | Langage | License | Qualité du code | Dernière version | 
 |---   |---	|---	|---	|---	|---   |
 | Samba | OUI | C | GNU General Public License v3.0 | Moyen | 2 ans |
 | Syncthing | OUI | GO | Mozilla Public License 2.0 | Bon | 1 ans |
-| Nextcloud | NON | PHP | GNU General Public License v3.0 | Bon | 1 ans |
+| Nextcloud | oui | PHP | GNU General Public License v3.0 | Bon | 1 ans |
 | OWNCloud | OUI | PHP | GNU General Public License v3.0 | Bon | 2 ans | 
 
 
