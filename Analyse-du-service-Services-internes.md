@@ -6,7 +6,10 @@ Statut de l'étape : en cours de réalisation
 
 ## Besoins techniques 
 
-Pour les services internes nous aurons besoin d'un serveur SOA interne qui permettra de résoudre toutes les requêtes DNS local et uniquement local pour des raisons de sécurité.
+Pour les services internes nous aurons besoin : 
+* D'un serveur SOA interne qui permettra de résoudre toutes les requêtes DNS local et uniquement local pour des raisons de sécurité.
+* D'un résolveur qui permettra au employer de résoudre des adresses de l'extérieur de manière sécurisé.
+* D'un système de fichier qui permettra au employer de stocker et partager des fichier de manière sécuriser au sein de l'entreprise.
 
 
 ## Identification et comparaison des solutions possibles
