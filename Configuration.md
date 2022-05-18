@@ -42,13 +42,13 @@ En attente de validation | NON | NON| NON
 
 Analyse| configure| documentation | sécurisation 
 |--- |--- |--- |--- 
-Valider | En attente de validation | Valider | NON
+Valider | Valider | Valider | Valider 
 
 ## Service VOIP: 
 
 Analyse| configure | documentation | sécurisation 
 |--- |--- |--- |--- 
-En attente de validation| NON| NON| NON
+Valider | NON| NON| En attente de validation
 
 # Organisation du travail
 
