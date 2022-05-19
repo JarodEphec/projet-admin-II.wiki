@@ -17,8 +17,8 @@ Le service Nextcloud étant direcetement lié au web interne ce dernier dépend 
 
 # Contre-mesures:  
 ## résolveur
-Pour évitez que le résolveur ne soit attaquer et redirige vers des sites frauduleux nous allons lui installer un DNSSEC qui grâce à des certificats échanger au début et fin de connexion nous permettent de valider k'authenticité des données.
- 
+Pour évitez que le résolveur ne soit attaquer et redirige vers des sites frauduleux nous allons lui installer un DNSSEC qui grâce à des certificats échanger au début et fin de connexion nous permettent de valider l'authenticité des données.
+De plus nous allons limiter l'accès du service au IPs de l'entreprise. 
 ### Installer DNNSEC (baser sur [ce tuto](https://github.com/JarodEphec/projet-admin-II/wiki/S%C3%A9curisation-du-service-DNS#dnssec) pour plus d'infos aller le consulter)
 1. Activer DNSSEC
 Ouvrer le fichier `/etc/bind/named.conf.options` et ajouter ces deux lignes : 
@@ -59,6 +59,21 @@ Et pour finir signé la zone avec cette commande :
 
 ```
 rndc signing -list m1-2.ephec-ti.be
+```
+### Limiter l'accès 
+
+1. Aller dans le dossier contenant le fichier **named.conf.options** grâce à la commande:  
+`cd /etc/bind`
+2. Autoriser les IPs souhaiter en ajoutant au fichier:
+```
+allow-query {
+		198.20.0.0/24; 
+		198.20.1.0/24; 
+		198.20.2.0/24; 
+		198.20.3.0/24; 
+		198.20.4.0/24; 
+		198.20.5.0/24; 
+};
 ```
 
 ## SOA interne  
