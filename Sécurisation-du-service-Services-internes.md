@@ -84,7 +84,8 @@ allow-query {
 ## web interne
 
 Tout comme pour le SOA interne l'environment qu'utilise le Web interne étant un environment de confiance (l'intranet), il n'est pas nécéssaire d'installer des mesures de sécurité tel que HTTPS. Nous allons cependant limiter l'accès de ce services aux IPs de l'entreprise.
-```
+
+
 
 ### Limiter l'accès 
 1. Aller dans le dossier contenant le fichier **named.conf.options** grâce à la commande:  
