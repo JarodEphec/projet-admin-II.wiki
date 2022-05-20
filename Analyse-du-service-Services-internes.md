@@ -2,7 +2,7 @@
 
 Responsable : Jarod Boulanger-Flémal
 
-Statut de l'étape : en cours de réalisation
+Statut de l'étape : en attend de validation
 
 ## Besoins techniques 
 
