@@ -39,6 +39,55 @@
 * transfert ftp anonyme
 * risque humain ( il faudrait sensibiliser les utilisateurs )
 
+# Mise en place des contre-mesures
+## fail2ban
+* Installation de fail2ban <br>
+```sudo apt install fail2ban```
+* Faire une backup du fichier de base<br>
+```sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local```
+* Puis modifier le fichier <br>
+```sudo nano /etc/fail2ban/jail.local```
+* Entrée la configuration suivante : <br>
+```
+[sshd]
+enabled = true
+maxretry = 10
+findtime = 120
+bantime = 1200
+
+[sshd-ddos]
+enabled = true
+
+[recidive]
+enabled = true
+
+[apache]
+enabled = true
+```
+## SSH
+* Mettre en place la clé ssh tout d'abord générer les clés<br>
+```ssh-keygen```
+* Récupérer id_rsa.pub et mettez le dans le dossier ssh de votre vps <br>
+* L'autre clé ssh il faut la mettre le dossier ssh de votre machine <br>
+* Pour vous connecter en ssh<br>
+```ssh -i ssh/clé <user>@<ip> -p lePort```
+* Modifier les paramètres de connexion ssh<br>
+```sudo nano /etc/ssh/sshd_config```
+* Insérer les paramètre suivant : <br>
+```
+Port 1025
+PermitRootLogin no
+```
+* Redémarrer le service<br>
+```service ssh restart```
+## UFW
+* Activer le ufw<br>
+```sudo ufw enable```
+* laisser le port 1025 ouvert (car notre ssh) <br>
+```sudo ufw allow 1025```
+## Boot
+* Mettre le dossier /boot en read-only<br>
+```chmod -R /boot```
 # Source
 https://docs.ovh.com/fr/vps/conseils-securisation-vps/ , Consulter le 15-05-22 <br>
 https://www.eurovps.com/blog/20-ways-to-secure-linux-vps/ , Consulter le 15-05-22<br>
