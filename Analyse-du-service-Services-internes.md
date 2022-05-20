@@ -10,11 +10,13 @@ Pour les services internes nous aurons besoin :
 * D'un serveur SOA interne qui permettra de résoudre toutes les requêtes DNS local et uniquement local pour des raisons de sécurité.
 * D'un resolver qui permettra au employer de résoudre des adresses de l'extérieur de manière sécurisé.
 * D'un système de fichier qui permettra au employer de stocker et partager des fichier de manière sécuriser au sein de l'entreprise.
+* Un serveur web qui permettra d'avoir accès a une interface graphique lier au système de fichier. 
 
 
 ## Identification et comparaison des solutions possibles
 
-Pour le SOA interne et le resolver je fais référence au [tableau comparatif de l'analyse DNS](https://github.com/JarodEphec/projet-admin-II/wiki/Analyse-service-DNS#comparatif) qui répond déjà à cette question.
+* Pour le SOA interne et le resolver je fais référence au [tableau comparatif de l'analyse DNS](https://github.com/JarodEphec/projet-admin-II/wiki/Analyse-service-DNS#comparatif) qui répond déjà à cette question.
+* Pour le serveur web je fais référence au [tableau comparatif de l'analyse WEB](https://github.com/JarodEphec/projet-admin-II/wiki/Analyse-service-web#comparatif) qui répond déjà à cette question.
 
 ### Comparatif système de fichier
 
@@ -48,6 +50,7 @@ Conformément au schéma [WoodyToys](https://github.com/JarodEphec/projet-admin-
 * Installer NextCloud
 * Y configurer un système de fichier
 * Y donner l'accès au employer
+* Mettre en place le serveur web qui donne accès au system de fichier
 
 ## Source
 
