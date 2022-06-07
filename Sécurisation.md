@@ -41,6 +41,8 @@
 
 # Mise en place des contre-mesures
 ## fail2ban
+fail2ban est une application qui va regarder les logs de plusieurs services et si il repère plusieurs tentatives de connexion qui ont échoué d'affiler<br>
+alors il va sanctionner en bannissant temporairement l'auteur de la tentative de connexion. Les sanctions en question sont définies dans le jail.local.
 * Installation de fail2ban <br>
 ```sudo apt install fail2ban```
 * Faire une backup du fichier de base<br>
@@ -81,10 +83,24 @@ PermitRootLogin no
 * Redémarrer le service<br>
 ```service ssh restart```
 ## UFW
+UFW pour Uncomplicated firewall est donc un firewall intégrer a Ubuntu de base et qui va permettre de géré les ports de notre vps
 * Activer le ufw<br>
 ```sudo ufw enable```
-* laisser le port 1025 ouvert (car notre ssh) <br>
-```sudo ufw allow 1025```
+* UFW règle de base
+Par défaut connexion entrante refuser 
+```sudo ufw default deny incoming```
+Par défaut connexion sortante accepter
+```sudo ufw default allow outgoing```
+* Ouvrir les ports désirés <br>
+```
+sudo ufw allow 1025  // le port 1025 ouvert (car notre ssh)
+sudo ufw allow 80 // pour l'http
+sudo ufw allow 443 // pour l'https
+sudo ufw allow 53 // pour notre dns
+
+// sur le vps avec la bdd uniquement
+sudo ufw deny 3306 // refus de la connexion a la db
+```
 ## Boot
 * Mettre le dossier /boot en read-only<br>
 ```chmod -R /boot```
