@@ -87,10 +87,10 @@ UFW pour Uncomplicated firewall est donc un firewall intégrer a Ubuntu de base 
 * Activer le ufw<br>
 ```sudo ufw enable```
 * UFW règle de base
-Par défaut connexion entrante refuser 
-```sudo ufw default deny incoming```
-Par défaut connexion sortante accepter
-```sudo ufw default allow outgoing```
+<br>Par défaut connexion entrante refuser 
+<br>```sudo ufw default deny incoming```
+<br><br>Par défaut connexion sortante accepter
+<br>```sudo ufw default allow outgoing```
 * Ouvrir les ports désirés <br>
 ```
 sudo ufw allow 1025  // le port 1025 ouvert (car notre ssh)
