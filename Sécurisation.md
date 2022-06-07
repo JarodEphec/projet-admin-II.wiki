@@ -98,6 +98,10 @@ sudo ufw allow 80 // pour l'http
 sudo ufw allow 443 // pour l'https
 sudo ufw allow 53 // pour notre dns
 
+// sur vps avec le voip
+sudo ufw allow 5060 // pour voip
+// sur vps avec le mail
+sudo ufw allow 25 // pour le mail
 // sur le vps avec la bdd uniquement
 sudo ufw deny 3306 // refus de la connexion a la db
 ```
