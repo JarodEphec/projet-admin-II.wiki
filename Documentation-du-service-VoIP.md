@@ -1,3 +1,8 @@
+# Documentation du service VoIP
+
+Responsable : Jarod Boulanger-Flémal
+
+Statut de l'étape : en attend de validation
 # Organisation des configurations
 Les fichiers de configuration du service VoIP se trouvent [ici](https://github.com/JarodEphec/projet-admin-II/tree/main/voip).
 
