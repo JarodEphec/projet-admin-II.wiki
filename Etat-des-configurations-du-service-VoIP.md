@@ -14,3 +14,12 @@ Ne fonctionnent pas :
 
 * Se connecter et téléphoner en utilisant le nom d'utilisateur au lieu de l'id
 * La boite vocal
+
+# Docker
+## L'image
+Pour l'image docker j'ai choisi [christoofar/asterisk](https://hub.docker.com/r/christoofar/asterisk) car après avoir essayer plusieurs images différents, cette image avait les fichiers de configuration présente et permettait de facilement transmettre les fichiers de configuration du host vers le conteneur.
+## Lancer le conteneur 
+Pour ce faire il faut avant tout télécharger l'image avec cette commande : `docker pull christoofar/asterisk`.
+
+Le plus simple est de maintenant créé un dossier nommer "asteriskconfig" ou va ce trouver les fichiers de configuration d'asterisk. `mkdir asteriskconfig`
+ 
