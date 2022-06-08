@@ -21,5 +21,14 @@ Pour l'image docker j'ai choisi [christoofar/asterisk](https://hub.docker.com/r/
 ## Lancer le conteneur 
 Pour ce faire il faut avant tout télécharger l'image avec cette commande : `docker pull christoofar/asterisk`.
 
-Le plus simple est de maintenant créé un dossier nommer "asteriskconfig" ou va ce trouver les fichiers de configuration d'asterisk. `mkdir asteriskconfig`
- 
+Le plus simple est de maintenant créé un dossier nommer "asteriskconfig" ou vont ce trouver les fichiers de configuration d'asterisk. `mkdir asteriskconfig`
+
+Dans la commande je spécifie : 
+* Le numéro de port udp avec l'argument `-p 5060:5060/udp`.
+* Le dossier a copié dans le dossier de configuration d'asterisk avec l'argument `-v ~/asteriskconfig:/etc/asterisk`
+* Le nom du conteneur avec l'argument `--name asterisk asterisk`
+
+La commande finale : 
+```
+docker run -p 5060:5060/udp -p 4569:4569/udp -v ~/asteriskconfig:/etc/asterisk --name asterisk asterisk
+``` 
