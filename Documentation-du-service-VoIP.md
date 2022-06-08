@@ -16,20 +16,20 @@ L'ajout d'un utilisateur va demander la modification de deux fichier : [users.co
 Voici la template pour la création d'un utilisateur dans le fichier [users.conf](https://github.com/JarodEphec/projet-admin-II/blob/main/voip/users.conf) : 
 
 ```
-[100 _numero d'utilisateur_]
-type=peer _type_
-username=jarod nom _d'utilisateur_
-callerid=100 _numero a appeler _
-secret=_mot de passe_
-context=_pourquoi ce numéro est créé_
+[100] #numéro d'utilisateur
+type=peer #type
+username=jarod #nom d'utilisateur
+callerid=100 #numero a appeler
+secret=#mot de passe
+context=#pourquoi ce numéro est créé
 host=dynamic
-allow=all _qui peux appeler se numéro_
+allow=all #qui peux appeler se numéro
 ```
 
 Puis ajouter ça route dans le fichier [extensions.conf](https://github.com/JarodEphec/projet-admin-II/blob/main/voip/extensions.conf) : 
 
 ```
-exten => 100,1,Dial(SIP/100) 100 étant le numéro de l'utilisateur ajouter et _SIP le protocole_
+exten => 100,1,Dial(SIP/100) #100 étant le numéro de l'utilisateur ajouter et SIP le protocole
 ```
 une fois les fichier modifier, relancer le Conteneur avec la commande `docker restart asterisk`
 
