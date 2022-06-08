@@ -1,3 +1,8 @@
+# Etat des configurations du service VoIP
+
+Responsable : Jarod Boulanger-Flémal
+
+Statut de l'étape : en attend de validation
 # Etat de fonctionnement
 Toutes les fonctionnalités ont été configurées [ici](https://github.com/JarodEphec/projet-admin-II/tree/main/voip).
 
