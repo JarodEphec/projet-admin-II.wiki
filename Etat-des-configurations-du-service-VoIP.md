@@ -5,7 +5,7 @@ Les fichiers principaux étant [extensions.conf](https://github.com/JarodEphec/p
 
 Voici les fonctionnalités qui fonctionnent :
 
-* Se connecter a compte enregistrer dans la configuration d'asterik via une application voip
+* Se connecter a compte enregistrer dans la configuration d'asterik via un client voip
 * Lancer un appel vers un autre compte enregistré
 * Avoir une communication stable et claire de manière illimité
 
