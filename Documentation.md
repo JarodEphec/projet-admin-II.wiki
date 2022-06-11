@@ -1,4 +1,13 @@
 # Maintenance du VPS
+## Création d'une clée SSh
+
+1. Sur le serveur entrer aller dans le dossier .ssh:  
+`cd .ssh`  
+2. Créer votre paire de clé avec:  
+`ssh keygen`  
+3. Copier votre clé publique dans le fichier "authorized_keys":  
+´cp NOM_CLE_PUBLIQUE authorized_keys´
+4. Enfin copier votre clé privé sur une autre machine pour qu'elle puisse se connecter.  
 
 ## Mise à jour du VPS
 Pour mettre à jour le VPS entrer la commande:  
