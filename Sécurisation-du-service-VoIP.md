@@ -15,7 +15,7 @@ TLS permet de chiffrer les appels VoIP et permet ainsi d'empêcher les personnes
 `mkdir /etc/asterisk/keys`
 2. Rendez vous ensuite dans contrib/scripts grâce à:  
 `cd /usr/src/asterisk/asterisk-12.0.0/contrib/scripts`
-3. Créez maintenant le sertificat d'autorité et le certificat d'Astérisk:  
+3. Créez maintenant le certificat d'autorité et le certificat d'Astérisk:  
 `./ast_tls_cert -C 176.96.231.200 -O "WoodyToys" -d /etc/asterisk/keys -b 2048`
 4. Créez maintenant autant de clés que de client grâce à:  
 `./ast_tls_cert -m client -c /etc/asterisk/keys/ca.crt -k /etc/asterisk/keys/ca.key -C TELEPHONE.m1-2.ephec-ti.be -O "WoodyToys" -d /etc/asterisk/keys -o NOM_DU_CLIENT -b 2048`
