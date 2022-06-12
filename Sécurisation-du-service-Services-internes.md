@@ -9,7 +9,7 @@
 - Cross-Site Scripting (ou XSS): est comme l'injection SQL mais ici le SQL est remplacer par un script malveillant.  
 
 ## NextCloud
-Le service Nextcloud étant direcetement lié au web interne ce dernier dépend entièrement de la sécuriter apporter à l'intranet.  
+Le service Nextcloud étant direcetement lié au web interne ce dernier dépend entièrement de la sécurité apporter au web interne.  
 
 ## SOA interne
 - DNS Cache poisonning (ou DNS spoofing): attaque le DNS pour enregistrer une fausse information dans son cache et ainsi rediriger les utilisateurs vers un mauvais site web.
