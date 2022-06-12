@@ -16,8 +16,8 @@ Le service Nextcloud étant direcetement lié au web interne ce dernier dépend 
 - Attaque DoS ou DDoS : empêche l'utilisation le serveur d'utiliser ces ressources (et donc de fournir le service) en surchargeant ce derniers de requêtes.  
 
 # Contre-mesures:  
-## résolveur
-Pour évitez que le résolveur ne soit attaquer et redirige vers des sites frauduleux nous allons lui installer un DNSSEC qui grâce à des certificats échanger au début et fin de connexion nous permettent de valider l'authenticité des données.
+## SOA interne
+Pour évitez que le SOA interne ne soit attaquer et redirige vers des sites frauduleux nous allons lui installer un DNSSEC qui grâce à des certificats échanger au début et fin de connexion nous permettent de valider l'authenticité des données.
 De plus nous allons limiter l'accès du service au IPs de l'entreprise. 
 ### Installer DNNSEC (baser sur [ce tuto](https://github.com/JarodEphec/projet-admin-II/wiki/S%C3%A9curisation-du-service-DNS#dnssec) pour plus d'infos aller le consulter)
 1. Activer DNSSEC
@@ -37,7 +37,7 @@ dnssec-keygen -a RSASHA256 -b 2048 -fKSK -n ZONE m1-2.ephec-ti.be
 Pour cela nous allons nous rendre dans le fichier `/etc/bind/named.conf.local` et y ajouter notre zone.
 
 ```
-zone “m1-2.ephec-ti.be.” {
+zone “intranet.m1-2.ephec-ti.be.” {
                         type master;
                         file “/etc/bind/db.m1-2.ephec-ti.be”;
                         key-directory “/etc/bind/keys”;
@@ -58,7 +58,7 @@ Et pour finir signé la zone avec cette commande :
 
 
 ```
-rndc signing -list m1-2.ephec-ti.be
+rndc signing -list intranet.m1-2.ephec-ti.be
 ```
 ### Limiter l'accès 
 
@@ -76,9 +76,9 @@ allow-query {
 };
 ```
 
-## SOA interne  
+## résolveur 
 
-L'environment dans qu'utilise le SOA interne étant un environment de confiance (l'intranet), il n'est pas nécéssaire d'installer un DNSSEC. Nous allons cependant limiter l'accès de ce services aux IPs de l'entreprise.
+L'environnement dans qu'utilise le résolveur  étant un environnement de confiance (l'intranet), il n'est pas nécessaire d'installer un DNSSEC. Nous allons cependant limiter l'accès de ce services aux IPs de l'entreprise.
 
 ### Limiter l'accès 
 
@@ -98,7 +98,7 @@ allow-query {
 
 ## web interne
 
-Tout comme pour le SOA interne l'environment qu'utilise le Web interne étant un environment de confiance (l'intranet), il n'est pas nécéssaire d'installer des mesures de sécurité tel que HTTPS. Nous allons cependant limiter l'accès de ce services aux IPs de l'entreprise.
+Tout comme pour le SOA interne l'environnement qu'utilise le Web interne étant un environnement de confiance (l'intranet), il n'est pas nécessaires d'installer des mesures de sécurité tel que HTTPS. Nous allons cependant limiter l'accès de ce services aux IPs de l'entreprise.
 
 
 
