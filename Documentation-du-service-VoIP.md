@@ -13,7 +13,7 @@ Ils ont organisés de la manière suivante :
 * Les extensions sont configurer dans le fichier [extensions.conf](https://github.com/JarodEphec/projet-admin-II/blob/main/voip/extensions.conf)
 # Maintenance
 ## Procédure pour mettre à jour le(s) logiciel(s) serveur
-L'image docker utilise debian lite, pour mettre a jour n'import quel packet du conteneur il faut donc s'y connecter avec la commande `docker exec -it asterisk asterisk -rvvvvv` et ensuite lancer la commande de mise a jour `apt update` pour vérifier que tout les packets sont a jour puis `apt ugrade` pour les installer.
+L'image docker utilise debian lite, pour mettre a jour n'import quel packet du conteneur il faut donc s'y connecter avec la commande `docker exec -it asterisk asterisk /bin/bash` et ensuite lancer la commande de mise a jour `apt update` pour vérifier que tout les packets sont a jour puis `apt ugrade` pour les installer.
 
 ## Procédure en cas d'ajout d'un nouvel utilisateur
 L'ajout d'un utilisateur va demander la modification de deux fichier : [users.conf](https://github.com/JarodEphec/projet-admin-II/blob/main/voip/users.conf) pour la création du compte avec sont numéro et le changement de [extensions.conf](https://github.com/JarodEphec/projet-admin-II/blob/main/voip/extensions.conf) pour ajouter un chemin vers le numéro précédemment créé.
@@ -52,6 +52,7 @@ En cas de dysfonctionnement, voici les éléments à observer pour trouver des i
 Logs : Fichiers `/var/log/asterisk`
 * Procédure de test 1 : Taper la commande "nmap 176.96.231.198" pour tester la joignabilité du service sur le port 5060.
 * Procédure de test 2 : Taper la commande "docker ps" pour vérifier que le docker est bien en état de fonctionnement.
+* Procédure de test 3 : Se connecter en mode console avec la commande `docker exec -it asterisk asterisk -rvvvvv` pour les logs en direct du service.
 
 # Erreurs fréquentes
 * Fichier de configuration erronée ou manquant.
