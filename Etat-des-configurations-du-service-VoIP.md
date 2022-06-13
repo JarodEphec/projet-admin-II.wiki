@@ -58,7 +58,7 @@ exten => 101,1,Dial(SIP/101)
 exten => 102,1,Dial(SIP/102)
 ```
 
-#sip.conf
+# sip.conf
 
 C'est dans se fichier que se trouverons les configuration du service SIP.
 
