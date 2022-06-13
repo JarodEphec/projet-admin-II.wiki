@@ -44,6 +44,19 @@ context=test ;fait référence a la partie context (test en l'occurence) du fich
 host=dynamic ;dynamic veux dire que le numéro doit être enregistrer pour recevoir et envoyer des appels
 allow=all #qui peux appeler se numéro
 ```
+
+# extensions.conf
+
+Après avoir créé les utilisateurs, il faut a présent leurs donné une route pour qu'ils puissent être appelé.
+
+
+Les routes sont inscrites dans leurs context comme ceci : 
+```
+[test]
+exten => 100,1,Dial(SIP/100)
+exten => 101,1,Dial(SIP/101)
+exten => 102,1,Dial(SIP/102)
+```
 # Docker
 ## L'image
 Pour l'image docker j'ai choisi [christoofar/asterisk](https://hub.docker.com/r/christoofar/asterisk) car après avoir essayer plusieurs images différents, cette image avait les fichiers de configuration présente et permettait de facilement transmettre les fichiers de configuration du host vers le conteneur.
@@ -59,5 +72,5 @@ Dans la commande je spécifie :
 
 La commande finale : 
 ```
-docker run -p 5060:5060/udp -p 4569:4569/udp -v ~/asteriskconfig:/etc/asterisk --name asterisk asterisk
+docker run -p 5060:5060/udp -v ~/asteriskconfig:/etc/asterisk --name asterisk asterisk
 ``` 
