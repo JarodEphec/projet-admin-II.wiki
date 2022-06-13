@@ -60,7 +60,7 @@ exten => 102,1,Dial(SIP/102)
 
 # sip.conf
 
-C'est dans se fichier que se trouverons les configuration du service SIP.
+C'est dans se fichier que se trouverons les configuration du service SIP qui permet de communiquer avec VoIP.
 
 ```
 [general]
