@@ -53,7 +53,7 @@ Après avoir créé les utilisateurs, il faut a présent leurs donné une route 
 Les routes sont inscrites dans leurs context comme ceci : 
 ```
 [test]
-exten => 100,1,Dial(SIP/100)
+exten => 100,1,Dial(SIP/100) ;numéro,groupe,Dial(technologie/numéro)
 exten => 101,1,Dial(SIP/101)
 exten => 102,1,Dial(SIP/102)
 ```
