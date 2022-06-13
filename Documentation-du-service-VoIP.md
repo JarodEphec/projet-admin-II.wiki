@@ -21,13 +21,13 @@ L'ajout d'un utilisateur va demander la modification de deux fichier : [users.co
 Voici la template pour la création d'un utilisateur dans le fichier [users.conf](https://github.com/JarodEphec/projet-admin-II/blob/main/voip/users.conf) : 
 
 ```
-[100] #numéro d'utilisateur
-type=peer #type
-username=jarod #nom d'utilisateur
-callerid=100 #numero a appeler
-secret=#mot de passe
-context=#pourquoi ce numéro est créé
-host=dynamic
+[100]
+type=friend ;permet de ce connecter a se compte même si l'adrress IP est mauvaise, de notre peer permettrai plus de sécurité
+username=jarod ;nom d'utilisateur
+callerid=100 ;numero a appeler
+secret= ;mot de passe
+context=test ;fait référence a la partie context (test en l'occurence) du fichier extensions.conf
+host=dynamic ;dynamic veux dire que le numéro doit être enregistrer pour recevoir et envoyer des appels
 allow=all #qui peux appeler se numéro
 ```
 
@@ -39,7 +39,10 @@ exten => 100,1,Dial(SIP/100) #100 étant le numéro de l'utilisateur ajouter et 
 une fois les fichier modifier, relancer le Conteneur avec la commande `docker restart asterisk`
 
 ## Procédure en cas de départ d'un employé
-Même procédure que plus au mais en suppriment la configuration de l'utilisateur.
+Même procédure que précédemment mais au lieu d'ajouter la configuration, supprimer la configuration de l'utilisateur.
+
+* Supprimer ça configuration du fichier user.conf.
+* Supprimer ça route du fichier extensions.conf.
 
 
 # Troubleshooting
