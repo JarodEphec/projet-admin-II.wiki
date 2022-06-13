@@ -52,7 +52,11 @@ En cas de dysfonctionnement, voici les éléments à observer pour trouver des i
 Logs : Fichiers `/var/log/asterisk`
 * Procédure de test 1 : Taper la commande "nmap 176.96.231.198" pour tester la joignabilité du service sur le port 5060.
 * Procédure de test 2 : Taper la commande "docker ps" pour vérifier que le docker est bien en état de fonctionnement.
-* Procédure de test 3 : Se connecter en mode console avec la commande `docker exec -it asterisk asterisk -rvvvvv` pour les logs en direct du service.
+* Procédure de test 3 : Relancer le service en mode interactif pour les logs en direct du service.
+* Procédure de test 3 : Avec la commande `docker exec -it asterisk asterisk -rvvvvv` entrer mode console, nous allons tester trois commandes.
+1. `sip show peers` cette commande va nous montrer l'utilisateur, l'IP du serveur, le port, le status de la communication et le nombre de communication sur le serveur. Si le status est "OK" cela veut dire que le problème ne viens pas des points cité précédemment.
+2. `sip show registry` cette commande montre les extensions enregistrées avec l'IP, le nom de l'utilisateur et le statut du registre. Si status de l'exentions est toujours en attente, le problème peut venir des extensions.
+3. `sip show users` cette commande permet de voir que si tout les configurations des comptes utilisateur enregistré son correcte.
 
 # Erreurs fréquentes
 * Fichier de configuration erronée ou manquant.
