@@ -4,7 +4,7 @@ Responsable : Jarod Boulanger-Flémal
 
 Statut de l'étape : en attend de validation
 # Organisation des configurations
-Les fichiers de configuration du service VoIP se trouvent [ici](https://github.com/JarodEphec/projet-admin-II/tree/main/voip).
+Les fichiers de configuration du service VoIP se trouvent trouve tous dans le fichier `/etc/asterisk` du Docker et sont trouvable [ici](https://github.com/JarodEphec/projet-admin-II/tree/main/voip).
 
 Ils ont organisés de la manière suivante :
 
