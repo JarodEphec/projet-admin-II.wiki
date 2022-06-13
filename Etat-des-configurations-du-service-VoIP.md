@@ -57,6 +57,23 @@ exten => 100,1,Dial(SIP/100) ;numéro,groupe,Dial(technologie/numéro)
 exten => 101,1,Dial(SIP/101)
 exten => 102,1,Dial(SIP/102)
 ```
+
+#sip.conf
+
+C'est dans se fichier que se trouverons les configuration du service SIP.
+
+```
+[general]
+language=fr
+allowoverlap=no ;exige que le numéro arrive en une fois
+udpbindaddr=0.0.0.0 ;accepte toute les IPs
+transport=udp ;transpart des packets par UDP
+srvlookup=yes ;active le DNS SRV pour ce connecter a un utilisateur SIP
+externip=176.96.231.198 ;IP du VPS
+localnet=192.168.0.1/255.255.255.0 ;IP local, fausse mais, si pas inscrite les appels ne fonctionnent pas
+blindport=5060 ;port utiliser pas le VoIP
+nat=yes ;active la nat
+```
 # Docker
 ## L'image
 Pour l'image docker j'ai choisi [christoofar/asterisk](https://hub.docker.com/r/christoofar/asterisk) car après avoir essayer plusieurs images différents, cette image avait les fichiers de configuration présente et permettait de facilement transmettre les fichiers de configuration du host vers le conteneur.
@@ -67,7 +84,7 @@ Le plus simple est de maintenant créé un dossier nommer "asteriskconfig" ou vo
 
 Dans la commande je spécifie : 
 * Le numéro de port udp avec l'argument `-p 5060:5060/udp`.
-* Le dossier a copié dans le dossier de configuration d'asterisk avec l'argument `-v ~/asteriskconfig:/etc/asterisk`
+* Le volume a lier avec le dossier de configuration d'asterisk avec l'argument `-v ~/asteriskconfig:/etc/asterisk`
 * Le nom du conteneur avec l'argument `--name asterisk asterisk`
 
 La commande finale : 
