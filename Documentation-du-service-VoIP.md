@@ -55,6 +55,6 @@ Logs : Fichiers `/var/log/asterisk`
 
 # Erreurs fréquentes
 * Fichier de configuration erronée ou manquant.
-** Ce mettre en mode console lors du lancement du docker pour bien vérifier que le services charge bien tout les configurations.
+> Ce mettre en mode console lors du lancement du docker pour bien vérifier que le services charge bien tout les configurations.
 * Firewall activer sur le port 5060 en TCP et UDP.
-** Résolution : bien vérifier le port utiliser par asterisk (5060 par défaut) et l'ouvrire
+> Résolution : bien vérifier le port utiliser par asterisk (5060 par défaut) et l'ouvrire
