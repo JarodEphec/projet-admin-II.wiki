@@ -43,12 +43,12 @@ Même procédure que précédemment mais au lieu d'ajouter la configuration, sup
 
 * Supprimer ça configuration du fichier user.conf.
 * Supprimer ça route du fichier extensions.conf.
-
+* Relancer le service avec la commande `sudo docker restart asterisk`
 
 # Troubleshooting
 ## Procédures et collecte d'information
 En cas de dysfonctionnement, voici les éléments à observer pour trouver des informations de debug :
 
 Logs : Fichiers `/var/log/asterisk`
-Procédure de test 1 : Taper la commande "nmap 176.96.231.198" pour tester la joignabilité du service sur le port 5060.
-Procédure de test 2 : Taper la commande "docker ps" pour vérifier que le docker est bien en état de fonctionnement.
+* Procédure de test 1 : Taper la commande "nmap 176.96.231.198" pour tester la joignabilité du service sur le port 5060.
+* Procédure de test 2 : Taper la commande "docker ps" pour vérifier que le docker est bien en état de fonctionnement.
