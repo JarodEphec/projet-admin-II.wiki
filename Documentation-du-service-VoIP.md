@@ -52,3 +52,9 @@ En cas de dysfonctionnement, voici les éléments à observer pour trouver des i
 Logs : Fichiers `/var/log/asterisk`
 * Procédure de test 1 : Taper la commande "nmap 176.96.231.198" pour tester la joignabilité du service sur le port 5060.
 * Procédure de test 2 : Taper la commande "docker ps" pour vérifier que le docker est bien en état de fonctionnement.
+
+# Erreurs fréquentes
+* Fichier de configuration erronée ou manquant.
+** Ce mettre en mode console lors du lancement du docker pour bien vérifier que le services charge bien tout les configurations.
+* Firewall activer sur le port 5060 en TCP et UDP.
+** Résolution : bien vérifier le port utiliser par asterisk (5060 par défaut) et l'ouvrire
