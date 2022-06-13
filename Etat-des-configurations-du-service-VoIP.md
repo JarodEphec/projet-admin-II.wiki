@@ -20,6 +20,30 @@ Ne fonctionnent pas :
 * Se connecter et téléphoner en utilisant le nom d'utilisateur au lieu de l'id
 * La boite vocal
 
+# users.conf
+
+C'est ici que vont ce trouver la configurations de touts les utilisateurs du service VoIP.
+
+Dans la première partie du fichier il y a la configuration globale des utilisateurs :
+
+```
+callwaiting = yes ;permets de mettre un utilisateur attende lors d'un appel 
+threewaycalling = yes ;permets de redirigé deux utilisateur vers un salon privé
+callwaitingcallerid = yes ;permets d'utiliser l'id d'asterisk pour les appels 
+transfer = yes ;permets de transferrer un utilisateurs vers un autre utilisateur
+```
+
+Configuration typique d'un utilisateur :  
+```
+[100]
+type=friend ;permet de ce connecter a se compte même si l'adrress IP est mauvaise, de notre peer permettrai plus de sécurité
+username=jarod ;nom d'utilisateur
+callerid=100 ;numero a appeler
+secret= ;mot de passe
+context=test ;fait référence a la partie context (test en l'occurence) du fichier extensions.conf
+host=dynamic ;dynamic veux dire que le numéro doit être enregistrer pour recevoir et envoyer des appels
+allow=all #qui peux appeler se numéro
+```
 # Docker
 ## L'image
 Pour l'image docker j'ai choisi [christoofar/asterisk](https://hub.docker.com/r/christoofar/asterisk) car après avoir essayer plusieurs images différents, cette image avait les fichiers de configuration présente et permettait de facilement transmettre les fichiers de configuration du host vers le conteneur.
