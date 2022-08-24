@@ -42,8 +42,11 @@ sudo docker run -it *autre argument* *nom de l'image*
 ``` 
 ## Erreurs fréquentes
 * Port du container et du fichier de configuration ne correspond pas.
+> Bien vérifier ces fichiers de configuration.
 * Plusieurs serveurs sur le même port.
+> Vérifier les port avec un `docker ps` après son lancement. 
 * Mauvais nom de fichier (exemple intex.html).
+> Test les fichiers en local avant de les mettre sur le serveur.
 
 
 
