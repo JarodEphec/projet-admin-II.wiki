@@ -16,10 +16,10 @@ Il y a trois containers docker.
 httpd est l'image officiel docker pour apache2, je l'utilise pour le site statique.
 
 Pour le [Docker files](https://github.com/JarodEphec/projet-admin-II/blob/main/WEB/static/Dockerfile), je garde la configuration par défaut.
-´´´
+```
 FROM httpd
 COPY . /usr/local/apache2/htdocs/ ;copie tout les fichiers présent dans le même dossier que le docker file et la "working directory" de httpd.
-´´´
+```
 Une fois compiler je l'exécute avec la commande:
 ```
 sudo docker run -dit --name static  -p 80:80 static
