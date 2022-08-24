@@ -7,4 +7,24 @@ Statut de l'étape : en attend de validation
 Les fichiers de configuration des services se trouve dans le fichier [WEB](https://github.com/JarodEphec/projet-admin-II/tree/main/WEB) et leurs agencement a déjà été expliqué [ici](https://github.com/JarodEphec/projet-admin-II/wiki/Etat-des-configurations-du-service-web#lagencement-des-fichiers).
 
 * Chaque site a son propre Dockerfile.
-* Tout leurs fichiers doivent être dans la même directory que leurs Dockerfiles.
+* Tous leurs fichiers doivent être dans la même directory que leurs Dockerfile.
+
+# Maintenance
+## Procédure pour mettre à jour le(s) logiciel(s) serveur
+Que cela soit pour l'image httpd, php ou mysql la procédure reste la même.
+
+Il faut se rendre sur docker hub et vérifier si une nouvelle version est disponible. Si c'est le cas, il faut changé la version du services dans le `Dockerfile` et le rebuild.
+
+Note : Étant donné qu'il n'y a pas de `Dockerfile` pour mysql, il suffit de relancer la commande `docker run`. Par défaut, la dernière version de mysql est toujours prise.
+
+Aucun perte de donnée est à prévoir lors de la mise a jour des services car les fichiers de ceux-si sont toujours stocker en dehors de leurs containers.
+ 
+
+
+
+
+
+
+
+
+
