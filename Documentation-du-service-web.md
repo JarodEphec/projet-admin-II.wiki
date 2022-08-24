@@ -40,7 +40,10 @@ Pour faire cela remplacer l'argument `-d` ou `-dit` par `-it` lors d'un `docker 
 ```
 sudo docker run -it *autre argument* *nom de l'image*
 ``` 
-
+## Erreurs fréquentes
+* Port du container et du fichier de configuration ne correspond pas.
+* Plusieurs serveurs sur le même port.
+* Mauvais nom de fichier (exemple intex.html).
 
 
 
