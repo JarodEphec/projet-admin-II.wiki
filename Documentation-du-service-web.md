@@ -18,6 +18,12 @@ Il faut se rendre sur docker hub et vérifier si une nouvelle version est dispon
 Note : Étant donné qu'il n'y a pas de `Dockerfile` pour mysql, il suffit de relancer la commande `docker run`. Par défaut, la dernière version de mysql est toujours prise.
 
 Aucun perte de donnée est à prévoir lors de la mise a jour des services car les fichiers de ceux-si sont toujours stocker en dehors de leurs containers.
+# Procédure en cas d'ajout d'une nouvelle page web
+1. Aller dans la directory ou se trouve le `Dockerfile`.
+2. Y ajouter ou modifier les fichiers voulus.
+3. Arrêter le container ou la modification est faite.
+4. Compiler le `Dockerfile`.
+5. Lancer l'image avec la commande `docker run` comme indiqué dans l'état des configurations du service web.
  
 
 
