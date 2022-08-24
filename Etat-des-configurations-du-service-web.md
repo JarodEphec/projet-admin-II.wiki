@@ -53,7 +53,27 @@ sudo docker run --name mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=*mot de passe* 
 * -d permet au container de s’exécuter en arrière plan.
 * -p permet au container de tout recevoir depuis le port 3306 de la machine host.
 * -e permet au container de recevoir une variable d’environnement, dans ce cas `MYSQL_ROOT_PASSWORD` permet d'initier le mot de passe pour se connecter en `root` à mysql.
+
+# Le nom de domaine
+
+Étant donné que je n'ai plus accès a notre DNS, j'ai acheté le nom de domaine woodytoys.store acheté chez ovhcloud.com.
+
+Voici la configuration des redirections : 
+![Screenshot_20220824_150655](https://user-images.githubusercontent.com/92374656/186426274-3d86d239-5849-4c18-baa9-020980891c15.png)
+
+# mysql
+
+Pour le serveur mysql j'ai créé une simple base de donnée, voici son schéma : 
   
+![Screenshot_20220824_151048](https://user-images.githubusercontent.com/92374656/186427043-459d917c-33cc-4c57-9273-8c057ac65afe.png)
+
+Pour se connecter depuis le serveur php j'ai créé un utilisateur `remote`, le code de création est : 
+```
+CREATE USER 'remote'@'%';
+GRANT Select ON toys.* TO 'remote'@'%';
+GRANT Insert ON toys.* TO 'remote'@'%';
+```
+
 
 
 
