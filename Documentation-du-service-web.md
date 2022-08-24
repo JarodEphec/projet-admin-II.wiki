@@ -2,7 +2,7 @@
 
 Responsable : Jarod Boulanger-Flémal
 
-Statut de l'étape : en attend de validation
+Statut de l'étape : en attente de validation
 # Organisation des configurations
 Les fichiers de configuration des services se trouve dans le fichier [WEB](https://github.com/JarodEphec/projet-admin-II/tree/main/WEB) et leurs agencement a déjà été expliqué [ici](https://github.com/JarodEphec/projet-admin-II/wiki/Etat-des-configurations-du-service-web#lagencement-des-fichiers).
 
