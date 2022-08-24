@@ -41,12 +41,19 @@ Une fois compiler je l'exécute avec la commande:
 sudo docker run -d -p 8080:80 --name php php
 ```
 
-* -d permet au container de s'éxecuter en arrière plan.
+* -d permet au container de s’exécuter en arrière plan.
 * -p permet au container de rediriger le port 8080 de la machine vers le port 80 du container.
 
+### mysql
+Pour mysql je n'utilise pas de Dockerfile, j'exécute directement la commande:
 
-
-
+```
+sudo docker run --name mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=*mot de passe* -d mysql
+```
+* -d permet au container de s’exécuter en arrière plan.
+* -p permet au container de tout recevoir depuis le port 3306 de la machine host.
+* -e permet au container de recevoir une variable d’environnement, dans ce cas `MYSQL_ROOT_PASSWORD` permet d'initier le mot de passe pour se connecter en `root` à mysql.
+  
 
 
 
