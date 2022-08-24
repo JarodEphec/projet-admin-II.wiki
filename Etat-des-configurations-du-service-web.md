@@ -28,6 +28,25 @@ sudo docker run -dit --name static  -p 80:80 static
 * -dit permet au container de s'éxecuter en arrière plan et est recommencée par la documentation de httpd.
 * -p permet au container de tout recevoir depuis le port 80 de la machine host.
 
+### php
+php est l'image officiel docker pour php, je l'utilise pour le site dynamique avec le tag apache pour pouvoir l'utiliser en tant que serveur web.
+Pour le [Docker files](https://github.com/JarodEphec/projet-admin-II/blob/main/WEB/dynamic/Dockerfile), je garde la configuration par défaut mais j'installe l’extension `mysqli` pour pouvoir utiliser mysql avec php.
+```
+FROM php:7.2-apache
+RUN docker-php-ext-install mysqli ;installe l'extension pour pouvoir utiliser mysql avec php.
+COPY . /var/www/html/ ;copie tout les fichiers présent dans le même dossier que le docker file et la "working directory" de php-apache. 
+```
+Une fois compiler je l'exécute avec la commande:
+```
+sudo docker run -d -p 8080:80 --name php php
+```
+
+* -d permet au container de s'éxecuter en arrière plan.
+* -p permet au container de rediriger le port 8080 de la machine vers le port 80 du container.
+
+
+
+
 
 
 
