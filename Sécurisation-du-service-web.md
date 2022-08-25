@@ -105,7 +105,13 @@ Dans le fichier `/etc/ssh/sshd_config` mettre la ligne `PasswordAuthentication` 
 PasswordAuthentication no
 ```
 
-3. Se connecter à mysql avec l'adresse local avec php.
+3. Se connecter à mysql avec l'adresse ip local de l'interface virtuel de docker avec php.
+
+Pour connaitre l'ip de cette interface, taper cette commande avec le nom de votre container : 
+
+```
+docker exec *nom du container* cat /etc/hosts
+```
 
 4. Désactiver le port mysql.
 
