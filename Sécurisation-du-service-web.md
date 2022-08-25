@@ -65,7 +65,7 @@ Pour activer l'extension sur le dynamique, tout ce passe depuis le `Dockerfile`.
 
 4. Les Dockerfile permette de mettre tout les fichiers aux bonne endroit.
 
-[Dockerfile](https://github.com/JarodEphec/projet-admin-II/blob/main/WEB/https/static/Dockerfile) site static:
+[Dockerfile](https://github.com/JarodEphec/projet-admin-II/blob/main/WEB/https/static/Dockerfile) du site static:
 ```
 FROM httpd
 COPY ./public-html/ /usr/local/apache2/htdocs/ ;Copie de tout les fichiers visible par le client du site
@@ -74,7 +74,7 @@ COPY ./server.crt /usr/local/apache2/conf/ ;copie des deux certificats ssl
 COPY ./server.key /usr/local/apache2/conf/
 COPY ./httpd-ssl.conf /usr/local/apache2/conf/extra/httpd-ssl.conf ;copie du fichier de configuration ssl
 ```
-[Dockerfile](https://github.com/JarodEphec/projet-admin-II/blob/main/WEB/https/dynamic/Dockerfile) site dynamique:
+[Dockerfile](https://github.com/JarodEphec/projet-admin-II/blob/main/WEB/https/dynamic/Dockerfile) du site dynamique:
 ```
 FROM php:7.2-apache
 RUN docker-php-ext-install mysqli ; installation extention mysql
