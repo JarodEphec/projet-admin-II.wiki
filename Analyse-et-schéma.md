@@ -1,6 +1,9 @@
 # Modélisation du réseau
+Responsable : Jarod Boulanger-Flémal
 
-Explication de comment le réseau WoodyToys est mis en place sur le prototype : Quel service sur quel VPS?  Pourquoi ? Comment les subnets sont représentés?  Quelles limitations existent au niveau du prototype? etc. 
+Statut de l'étape : en attente de validation
+
+Nous avons modéliser le réseau pour faire en sorte de ne pas mélanger des services qui font partie de la `Trusted zone` et la `DMZ` sur le même VPS. Comme indiqué sur le schéma [ici](https://github.com/JarodEphec/projet-admin-II/wiki/Sch%C3%A9ma-WoodyToys).
 
 # Schéma du prototype
 
