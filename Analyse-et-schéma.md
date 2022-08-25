@@ -29,3 +29,29 @@ Ce VPS contient uniquement le serveur VOIP pour garantir une disponibilité maxi
 
 Étant donné de ma seconde session, j'ai eu besoin d'un nouveau VPS, ce dernier contient les services WEB c'est à dire un serveur WEB (apache2), PHP(php-apach2) et mysql.
 
+## Ports
+
+### VPS Nathan
+
+* Mail: 25
+* Serveur de fichier: 80,443
+* DNS: 53,8001
+
+### VPS Raphaël
+* DNS: 53,8001
+
+### VPS Jarod
+
+* VOIP: 5050
+
+### VPS seconde session
+* WEB: 443,8443
+ * Apache2: 443
+ * PHP(Apache2): 8443
+* DB: 3306
+
+
+
+
+
+
