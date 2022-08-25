@@ -18,7 +18,12 @@ Sur ce VPS il y a :
 * Le serveur de fichier car ce serveur peux contenir des fichiers sensible, il est donc logique de le déployé sur le serveur qui aura le moins de trafic internet.
 * Le DNS interne pour mettre deux serveur DNS sur le même VPS tout en déployant les services internes sur le même VPS.
 
+### VPS Raphaël
 
+Ce VPS contient uniquement le serveur DNS pour des raisons de sécurités et de disponibilité de toute les ressources à ce service.
+
+### VPS Jarod
+Ce VPS contient uniquement le serveur VOIP pour garantir une disponibilité maximal et ainsi évitée toute éventuel coupure lors d'un appel. 
 
 
 
