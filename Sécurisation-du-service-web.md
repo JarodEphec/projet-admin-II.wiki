@@ -62,6 +62,7 @@ ServerAdmin admin@woodytoys.store
 ...
 ```
 Pour activer l'extension sur le dynamique, tout ce passe depuis le `Dockerfile`.
+
 4. Les Dockerfile permette de mettre tout les fichiers aux bonne endroit.
 
 [Dockerfile](https://github.com/JarodEphec/projet-admin-II/blob/main/WEB/https/static/Dockerfile) site static:
@@ -69,10 +70,23 @@ Pour activer l'extension sur le dynamique, tout ce passe depuis le `Dockerfile`.
 FROM httpd
 COPY ./public-html/ /usr/local/apache2/htdocs/ ;Copie de tout les fichiers visible par le client du site
 COPY ./my-httpd.conf /usr/local/apache2/conf/httpd.conf ;copie du fichier de configuration de base
-COPY ./server.crt /usr/local/apache2/conf/ ;copie des deux clé
+COPY ./server.crt /usr/local/apache2/conf/ ;copie des deux certificats ssl
 COPY ./server.key /usr/local/apache2/conf/
 COPY ./httpd-ssl.conf /usr/local/apache2/conf/extra/httpd-ssl.conf ;copie du fichier de configuration ssl
 ```
+[Dockerfile](https://github.com/JarodEphec/projet-admin-II/blob/main/WEB/https/dynamic/Dockerfile) site dynamique:
+```
+FROM php:7.2-apache
+RUN docker-php-ext-install mysqli ; installation extention mysql
+RUN a2enmod rewrite && a2enmod ssl && a2enmod socache_shmcb ;activation des service requis pour HTTPS
+COPY ./server.crt /etc/ssl/certs/ ;copie des deux certificats ssl
+COPY ./server.key /etc/ssl/private/
+COPY ./public-html/ /var/www/html/ ;Copie de tout les fichiers visible par le client du site
+COPY ./default-ssl.conf /etc/apache2/sites-available/default-ssl.conf ;copie du fichier de configuration ssl
+COPY ./apache2.conf /etc/apache2/apache2.conf ;copie du fichier de configuration de base
+RUN a2ensite default-ssl ;activation du service SSL
+```
+
 
 
 # Source
