@@ -3,6 +3,11 @@
 Responsable : Jarod Boulanger-Flémal
 
 Statut de l'étape : en attente de validation
+
+Site statique : https://www.woodytoys.store
+
+Site dynamique : https://b2b.woodytoys.store:8443
+
 # Les fichiers de configuration
 ## L'agencement des fichiers
 ![Screenshot_20220824_135938](https://user-images.githubusercontent.com/92374656/186413027-ed1fe50f-4e36-4265-acc9-e703de14c5af.png)
