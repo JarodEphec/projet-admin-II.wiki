@@ -108,7 +108,7 @@ Mon VPS est chez microsoft azure donc je ferme et ouvre mes ports depuis un inte
 
 Avant toute chose, il faut autorisé le port ssh pour être sûr de ne pas être bloqué.
 ```
-sudo ufw allow 22
+sudo ufw allow *port ssh (défaut 22)*
 ```
 Puis désactiver le port de mysql.
 ```
