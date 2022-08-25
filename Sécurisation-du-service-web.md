@@ -18,9 +18,61 @@ Statut de l'étape : en attente de validation
 
 # Choix des contre-mesures et justification
  
+# Certificat SSL
+Les deux sites sont équipé de leurs propre certificat ssl, généré via le site [zeroSSL](https://zerossl.com/). Pour ce faire il faut avoir un nom de domaine et une adresse Email lier a celle-ci.
 
+Une fois les certificats généré, il faut les activés sur les deux services. J'ai créé un nouveau fichier dans WEB, [HTTPS](https://github.com/JarodEphec/projet-admin-II/tree/main/WEB/https) contenant les fichiers de configuration en plus qui permette de faire fonctionner HTTPS.
 
+## Activer HTTPS
+Pour les deux serveurs, la mise en place a été assez similaire, voici leurs configurations.
 
+1. Ajouter le server name dans le fichier [my-httpd.conf](https://github.com/JarodEphec/projet-admin-II/blob/main/WEB/https/static/my-httpd.conf) pour le site statique et [apache2.conf](https://github.com/JarodEphec/projet-admin-II/blob/main/WEB/https/dynamic/apache2.conf) pour le site dynamique.
+```
+ServerName www.woodytoys.store
+```
+```
+ServerName b2b.woodytoys.store
+```
+2. Ajouter le virtual host dans le fichier [httpd-ssl.conf](https://github.com/JarodEphec/projet-admin-II/blob/main/WEB/https/static/httpd-ssl.conf) pour le site statique et [default-ssl.conf](https://github.com/JarodEphec/projet-admin-II/blob/main/WEB/https/dynamic/default-ssl.conf) pour le site dynamique.
+```
+<VirtualHost _default_:443>
+
+#   General setup for the virtual host
+DocumentRoot "/usr/local/apache2/htdocs"
+ServerName www.woodytoys.store
+ServerAdmin admin@woodytoys.store
+...
+```
+```
+<VirtualHost _default_:443>
+                ServerName b2b.woodytoys.store
+                #ServerAlias https://b2b.woodytoys.store
+                ServerAdmin admin@woodytoys.store
+                DocumentRoot /var/www/html
+...
+```
+3. Dans ce même fichier, pour le site dynamique, il faut dé-commenter ces lignes pour activer l'extension.
+```
+...
+#LoadModule socache_shmcb_module modules/mod_socache_shmcb.so
+...
+#LoadModule ssl_module modules/mod_ssl.so
+...
+#Include conf/extra/httpd-ssl.conf
+...
+```
+Pour activer l'extension sur le dynamique, tout ce passe depuis le `Dockerfile`.
+4. Les Dockerfile permette de mettre tout les fichiers aux bonne endroit.
+
+[Dockerfile](https://github.com/JarodEphec/projet-admin-II/blob/main/WEB/https/static/Dockerfile) site static:
+```
+FROM httpd
+COPY ./public-html/ /usr/local/apache2/htdocs/ ;Copie de tout les fichiers visible par le client du site
+COPY ./my-httpd.conf /usr/local/apache2/conf/httpd.conf ;copie du fichier de configuration de base
+COPY ./server.crt /usr/local/apache2/conf/ ;copie des deux clé
+COPY ./server.key /usr/local/apache2/conf/
+COPY ./httpd-ssl.conf /usr/local/apache2/conf/extra/httpd-ssl.conf ;copie du fichier de configuration ssl
+```
 
 
 # Source
