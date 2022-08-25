@@ -46,8 +46,8 @@ Ce VPS contient uniquement le serveur VOIP pour garantir une disponibilité maxi
 
 ### VPS seconde session
 * WEB: 443,8443
- * Apache2: 443
- * PHP(Apache2): 8443
+  * Apache2: 443
+  * PHP(Apache2): 8443
 * DB: 3306
 
 
