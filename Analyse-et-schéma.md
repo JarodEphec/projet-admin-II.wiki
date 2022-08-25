@@ -6,8 +6,18 @@ Statut de l'étape : en attente de validation
 Nous avons modéliser le réseau pour faire en sorte de ne pas mélanger des services qui font partie de la `Trusted zone` et la `DMZ` sur le même VPS. Comme indiqué sur le schéma [ici](https://github.com/JarodEphec/projet-admin-II/wiki/Sch%C3%A9ma-WoodyToys).
 
 # Schéma du prototype
+![Screenshot_20220825_102507](https://user-images.githubusercontent.com/92374656/186618998-88e98525-d1ea-4f81-8d29-765ff3f3c96b.png)
 
-![Screenshot_20220825_103209](https://user-images.githubusercontent.com/92374656/186617431-3ca425fe-2cb2-4df5-9198-93f1d08037f9.png)
+
+
+## Explication
+### VPS Nathan
+Sur ce VPS il y a : 
+
+* Le serveur mail pour permettre un redirection des mails rapide étant donné que le DNS interne est sur la même machine.
+* Le serveur de fichier car ce serveur peux contenir des fichiers sensible, il est donc logique de le déployé sur le serveur qui aura le moins de trafic internet.
+* Le DNS interne pour mettre deux serveur DNS sur le même VPS tout en déployant les services internes sur le même VPS.
+
 
 
 
