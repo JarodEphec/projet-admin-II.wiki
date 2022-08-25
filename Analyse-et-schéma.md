@@ -25,5 +25,7 @@ Ce VPS contient uniquement le serveur DNS pour des raisons de sécurités et de 
 ### VPS Jarod
 Ce VPS contient uniquement le serveur VOIP pour garantir une disponibilité maximal et ainsi évitée toute éventuel coupure lors d'un appel. 
 
+### VPS seconde session
 
+Étant donné de ma seconde session, j'ai eu besoin d'un nouveau VPS, ce dernier contient les services WEB c'est à dire un serveur WEB (apache2), PHP(php-apach2) et mysql.
 
