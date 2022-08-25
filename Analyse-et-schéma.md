@@ -7,7 +7,8 @@ Nous avons modéliser le réseau pour faire en sorte de ne pas mélanger des ser
 
 # Schéma du prototype
 
-Affichage et explication du schéma du prototype et de son adressage. 
+![Screenshot_20220825_103209](https://user-images.githubusercontent.com/92374656/186617431-3ca425fe-2cb2-4df5-9198-93f1d08037f9.png)
+
 
 
 
