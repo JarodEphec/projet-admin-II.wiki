@@ -9,16 +9,27 @@
 
 # contre-mesures : 
 ## TLS
-TLS permet de chiffrer les appels VoIP et permet ainsi d'empêcher les personnes hors du serveur asterisk de savoir qui vous appelez et permettra de nous protéger d'une injection de paquet RTP. 
+TLS permet de chiffrer les appels VoIP et permet ainsi d'empêcher les personnes hors du serveur Asterisk de savoir qui vous appelez et permettra de nous protéger d'une injection de paquet RTP ainsi qu'à l'écoute non autorisé.  
 ### Configuration
+Il faut tous d'abord créer des certificats. Pour cela nous allons utilisé un script fourni par Astérisk
 1. Créer un dossiers ou vous stockerez les clés.  
 `mkdir /etc/asterisk/keys`
-2. Rendez vous ensuite dans contrib/scripts grâce à:  
+2. Rendez vous ensuite dans contrib/scripts (l'endroit ou se trouve notre script qui nous permettra de créer les certificats) grâce à:  
 `cd /usr/src/asterisk/asterisk-12.0.0/contrib/scripts`
 3. Créez maintenant le certificat d'autorité et le certificat d'Astérisk:  
-`./ast_tls_cert -C 176.96.231.200 -O "WoodyToys" -d /etc/asterisk/keys -b 2048`
+`./ast_tls_cert -C 176.96.231.200 -O "WoodyToys" -d /etc/asterisk/keys -b 2048`  
+- -C indique l'IP de notre service  
+- -O indique le nom de notre organisation  
+- -d indique où envoyé les clés créer  
+- -b indique la taille des clés en bits
+ 
 4. Créez maintenant autant de clés que de client grâce à:  
-`./ast_tls_cert -m client -c /etc/asterisk/keys/ca.crt -k /etc/asterisk/keys/ca.key -C TELEPHONE.m1-2.ephec-ti.be -O "WoodyToys" -d /etc/asterisk/keys -o NOM_DU_CLIENT -b 2048`
+`./ast_tls_cert -m client -c /etc/asterisk/keys/ca.crt -k /etc/asterisk/keys/ca.key -C TELEPHONE.m1-2.ephec-ti.be -O "WoodyToys" -d /etc/asterisk/keys -o NOM_DU_CLIENT -b 2048`  
+- -m client indique au script que nous voulons un certificat client  
+- -c indique quel certificat d'autorité nous utilisons (celui fait précédemment)    
+- -k indique la clé du certificat d'autorité  
+- -C indique le nom DNS du client (remplacé TELEPHONE par le numéro correspondant du client)  
+- -o indique le nom de la clé générer  
 5. Maintenant rendez-vous dans le fichier de configuration **sip.conf** et modifier le pour qu'asterisk utilise TLS:  
 ```
 tlsenable=yes
