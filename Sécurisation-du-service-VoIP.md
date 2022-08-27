@@ -9,7 +9,7 @@
 
 # contre-mesures : 
 ## TLS
-TLS permet de chiffrer les appels VoIP et permet ainsi d'empêcher les personnes hors du serveur Asterisk de savoir qui vous appelez et permettra de nous protéger d'une injection de paquet RTP ainsi qu'à l'écoute non autorisé.  
+TLS permet de chiffrer les appels VoIP et permet ainsi d'empêcher les personnes hors du serveur Asterisk de savoir qui vous appelez et permettra de nous protéger d'une injection de paquet RTP.  
 ### Configuration
 Il faut tous d'abord créer des certificats. Pour cela nous allons utilisé un script fourni par Astérisk
 1. Créer un dossiers ou vous stockerez les clés.  
@@ -43,12 +43,13 @@ tlscafile=/etc/asterisk/keys/ca.crt
 
 ## SRTP 
 SRTP permet de chiffrer le flux RTP ce qui pour effet de chiffrer les voix et rends ainsi toute écoute non autorisé impossible.
-## Configuration 
-1. Installer **libsrtp** avec:  
+## Configuration  
+
+1. Il faut tout d'abord installer **libsrtp** qui est une librairie fournissant les fonctions permettant de sécurisé RTP:  
 `apt install libsrtp2-dev`
-2. Dans le fichier **sip.conf** rajouter à chaque utilisateur la ligne:  
+2. Dans le fichier **sip.conf** rajouter à chaque utilisateur la ligne pour signaler que vous souhaitez crypter les communications:  
 `encryption=yes`  
-3. Enfin recompiler asterisk grâce à:
+3. Enfin recompiler Asterisk pour intégrer la librairie libsrtp grâce à:
 ```
 ./configure;
 make;
