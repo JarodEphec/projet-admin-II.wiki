@@ -17,7 +17,7 @@ Le service Nextcloud étant direcetement lié au web interne ce dernier dépend 
 
 # Contre-mesures:  
 ## SOA interne
-Pour évitez que le SOA interne ne soit attaquer et redirige vers des sites frauduleux nous allons lui installer un DNSSEC qui grâce à des certificats échanger au début et fin de connexion nous permettent de valider l'authenticité des données.
+Pour évitez tout DNS spoofing et que le SOA interne ne soit attaquer et redirige vers des sites frauduleux nous allons lui installer un DNSSEC qui grâce à des certificats échanger au début et fin de connexion nous permettent de valider l'authenticité des données.
 De plus nous allons limiter l'accès du service aux IPs de l'entreprise. 
 ### Installer DNNSEC 
 1. Activer DNSSEC
