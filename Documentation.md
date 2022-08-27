@@ -74,10 +74,14 @@ Cet utilisateur n'aura aucun privilèges et ne pourra pas apporter de modificati
 Le repo github est divisé en six dossiers principaux: Mail, DNS, WEB, Prototype, VoIP et services interne. Ensuite dans chacun de ces dossiers se trouve un dossiers par Service implanté. Dans les dossiers de service ne se trouvent que les fichiers qui seront modifiés pour correspondre au besoin du client. De plus ces fichiers doivent être hiérarchisé de la même manière qu'ils se trouvent lors de l'installation du service.
 
 # Guide de déploiement 
-
-1. Commencer par copier le contenu de ce github sur le vps grâce à:  
+Tous les différents services développé se trouvent sur se Github se qui facilite le développement ainsi que le déploiement des différents services.
+1. Commencer donc par copier le contenu du GitHub sur le vps grâce à:  
 `git clone https://github.com/JarodEphec/projet-admin-II.git`  
-2. Rendez-vous ensuite dans le répertoire du service souhaiter (ex: cd projet-admin-II/Mail pour installer le mail)
-3. Créer l'image du container grâce à: `docker build -t NOM_QUE_VOUS_SOUHAITER .`
-4. Lancer ensuite le service grâce à la commande docker run que vous trouverez sur le wiki dans la partie configuration du service correspondant.
+1.2. Si vous aviez déjà cloner le Github mais que vous souhaitez mettre à jours vos fichiers locaux utilisez:  
+`git pull`  
+2. Rendez-vous ensuite dans le répertoire du service souhaiter (ex: cd projet-admin-II/Mail pour installer le mail)  
+3. Créer l'image du container grâce à: `docker build -t NOM_QUE_VOUS_SOUHAITER .`  
+4. Lancer ensuite le service grâce à la commande docker run que vous trouverez sur le wiki dans la partie configuration du service correspondant. 
+5. Vérifier que le container se soit bien lancé:  
+`docker ps -a` 
 
