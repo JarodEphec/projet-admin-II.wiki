@@ -56,4 +56,7 @@ make;
 make install;
 ```
 
+## Sécurisation contre le SPAM et les attaques DoS
+
+Notre service est protéger de ces attaques car nous avons installer un Firewall ainsi que fail2ban sur notre VPS pour plus d'infos voir [sécurisation prototype](https://github.com/JarodEphec/projet-admin-II/wiki/S%C3%A9curisation)
 
