@@ -17,8 +17,8 @@ Le service Nextcloud étant direcetement lié au web interne ce dernier dépend 
 
 # Contre-mesures:  
 ## SOA interne
-Pour évitez tout DNS spoofing et que le SOA interne ne soit attaquer et redirige vers des sites frauduleux nous allons lui installer un DNSSEC qui grâce à des certificats échanger au début et fin de connexion nous permettent de valider l'authenticité des données.
-De plus nous allons limiter l'accès du service aux IPs de l'entreprise. 
+Pour évitez tout DNS spoofing et que le SOA interne ne soit attaquer et redirige vers des sites frauduleux nous allons lui installer un DNSSEC qui grâce à des certificats échanger au début et fin de connexion nous permettent de valider l'authenticité des données et donc évite toute redirection frauduleuse.
+De plus nous allons limiter l'accès du service aux IPs de l'entreprise pour protéger le services des attaques extérieurs. 
 ### Installer DNNSEC 
 1. Activer DNSSEC
 Ouvrer le fichier `/etc/bind/named.conf` et ajouter ces deux lignes : 
@@ -57,8 +57,8 @@ allow-query {
 ```
 
 ## résolveur 
-
-Ici nous allons simplement limiter l'accès de ce services aux IPs de l'entreprise.
+Le résolveur fonctionnant de la même manière que le SOA interne tous se qui est dit pour le SOA interne est aussi valable pour se dernier.  
+Ici nous allons simplement limiter l'accès de ce services aux IPs de l'entreprise car nous jugeons l'ajout d'un DNSSEC que peut utile car le service n'a aucun contact avec l'extérieur mais pour plus de sécurité il est possible d'en rajouté un en suivant la même procédure que pour le SOA interne.
 
 ### Limiter l'accès 
 
