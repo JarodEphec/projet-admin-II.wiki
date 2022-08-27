@@ -99,4 +99,6 @@ Tout comme pour le SOA interne, l'environnement qu'utilise le Web interne étant
 ```
 ## Mesures générales 
 
-Pour évité un maximum le DDOS ou le brut force des mots de passes il est important que le couple Firewall/Fail2ban protèges l'intégralité de nos services. Ici se serra le cas car nous les avons déjà installé sur nos VPS voir ( 
+Pour évité un maximum le DDOS ou le brut force des mots de passes il est important que le couple Firewall/Fail2ban protèges l'intégralité de nos services. Ici se serra le cas car nous les avons déjà installé sur nos VPS voir [Sécurisation prototype](https://github.com/JarodEphec/projet-admin-II/wiki/S%C3%A9curisation).  
+
+De plus les services internes se trouvent en "trusted zone" et ne sont donc accessible que par les employés de l'entreprise. Ainsi le plus gros risque est en réalité une attaque interne. Il faut donc donné des droits seulement à des personnes de confiances et limiter l'accès de chaque utilisateur et ne leurs données accès seulement aux services qui leurs sont nécessaire.
