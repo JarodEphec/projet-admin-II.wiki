@@ -97,3 +97,6 @@ Tout comme pour le SOA interne, l'environnement qu'utilise le Web interne étant
    Require ip 192.20.5.0/24
 </RequireAny>
 ```
+## Mesures générales 
+
+Pour évité un maximum le DDOS ou le brut force des mots de passes il est important que le couple Firewall/Fail2ban protèges l'intégralité de nos services. Ici se serra le cas car nous les avons déjà installé sur nos VPS voir ( 
