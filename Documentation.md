@@ -40,7 +40,7 @@ Par exemple: `student50@176.96.231.199`
 Pour mettre à jour le VPS entrer la commande:  
 `apt-get update && upgrade`
 
-## Installation de Docker[https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository] 
+## [Installation de Docker](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository) 
 1. Ajouter la clé GPG (clé de signature) de Docker:  
 ```
  sudo mkdir -p /etc/apt/keyrings
