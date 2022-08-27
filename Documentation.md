@@ -1,13 +1,40 @@
 # Maintenance du VPS
-## Création d'une clée SSh
+## Connexion au VPS
 
-1. Sur le serveur entrer aller dans le dossier .ssh:  
-`cd .ssh`  
-2. Créer votre paire de clé avec:  
-`ssh keygen`  
-3. Copier votre clé publique dans le fichier "authorized_keys":  
-´cp NOM_CLE_PUBLIQUE authorized_keys´
-4. Enfin copier votre clé privé sur une autre machine pour qu'elle puisse se connecter.  
+Pour vous connectez au serveur deux solution s'offrent à vous:
+- La connexion "standard"
+- La connexion par clé SSH
+
+### La connexion standard
+
+Ce type de connexion est la plus simple mais la plus lente sur le long terme car votre mot de passe vous serra constamment demander. De plus cette méthode est aussi moins sécurisé que la connexion par clé SSH car des pirates pourrait volé ou deviné votre mot de passe.  
+
+1. Ouvrir un terminal  
+2. Entrez la commande : `ssh <votre nom d'utilisteur>@<l'addresse IP du serveur>`  
+Par exemple: `student50@176.96.231.199`  
+3. Entrez votre mot de passe quand celui-ci vous serra demandez.  
+
+### La connexion par clé SSH
+
+Ce type de connexion est un peu plus complexe à installé mais vous permettra de vous connectez plus facilement au VPS.  
+
+#### Création de clés SSH avec ssh-keygen
+
+1. Ouvrir un terminal sur votre ordinateur  
+2. Entrez la commande suivante: `ssh-keygen -f <nom et chemin de la clé> -t ed25519`  
+-f permet de choisir où générer la clé et -t permet de choisir l'algorithme de création ici ed25519 (ecdsa ou rsa sont aussi possible)
+3. Mettez un mot de passe si vous souhaitez plus de sécurité sinon faite enter  
+4. Maintenant envoyé la clé publique sur le server grâce à: `ssh-copy-id -i <chemin vers la clé> <votre nom d'utilisteur>@<l'addresse IP du serveur>  
+5. Entrez votre mot de passe
+
+Si vous souhaitez désactiver la connexion par mot de passe vous pouvez aller dans le fichier.ssh/config du server et ajouter la ligne `PasswordAuthentification yes`.
+
+#### Connexion avec la clé SSH
+
+1. Ouvrir un terminal  
+2. Entrez la commande : `ssh <votre nom d'utilisteur>@<l'addresse IP du serveur>`  
+Par exemple: `student50@176.96.231.199` 
+
 
 ## Mise à jour du VPS
 Pour mettre à jour le VPS entrer la commande:  
