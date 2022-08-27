@@ -40,9 +40,34 @@ Par exemple: `student50@176.96.231.199`
 Pour mettre à jour le VPS entrer la commande:  
 `apt-get update && upgrade`
 
-## Installation de Docker 
-Pour installer Docker utiliser la commande:  
-`sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin`
+## Installation de Docker[https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository] 
+1. Ajouter la clé GPG (clé de signature) de Docker:  
+```
+ sudo mkdir -p /etc/apt/keyrings
+ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+```  
+2. Ajoutez le répertoire de Docker:  
+```
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+```  
+3. Installer Docker en utilisant la commande:  
+`sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin`  
+docker-ce: est le cœur de Docker  
+docker-ce-cli: est le cli de docker  
+containerd.io: permet de gérer les containeurs  
+docker-compose-plugin: permet d'utiliser docker compose  
+  
+  
+Docker se mettra automatiquement à jour lorsque vous mettrez à jour le VPS
+
+## Gestions des utilisateurs
+
+Pour créer un nouvel utilisateur utilisez la commande:  
+`sudo adduser <nom du nouvel utilisateur>`  
+Cet utilisateur n'aura aucun privilèges et ne pourra pas apporter de modifications au VPS. Pour changer cela utiliser la commande:  
+`sudo usermod -aG sudo <nom du nouvel utilisateur>`
 
 ## Organisation des fichiers
 
